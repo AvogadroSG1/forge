@@ -1,5 +1,9 @@
 # Agent Instructions
 
+## Agent skills
+
+- Issue tracker adapter (Beads CRUD, Wayfinding, and `kandev:ready` Execution Handoff): [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md)
+
 This file is the project-specific guide for working on the `forge` generator itself. `CLAUDE.md` is a symlink to this file so Claude Code and Codex read the same instructions.
 
 ## WHAT
