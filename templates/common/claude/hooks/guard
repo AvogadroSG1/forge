@@ -2,7 +2,8 @@
 set -euo pipefail
 
 script_dir="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
-secret_scan="$script_dir/secret-scan.sh"
+repo_root="$(CDPATH= cd -- "$script_dir/../.." && pwd)"
+secret_scan="$repo_root/.forge/hooks/secret-scan.sh"
 
 usage() {
   echo "usage: $0 [--command <line>]" >&2

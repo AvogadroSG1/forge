@@ -20,28 +20,6 @@ func TestHookConfigsWireGuardAndNonBlockingSessionStart(t *testing.T) {
 		snippets []string
 	}{
 		{
-			path: filepath.Join(repoRoot, ".claude", "settings.json"),
-			snippets: []string{
-				`"PreToolUse"`,
-				`"command": "./.claude/hooks/guard"`,
-				`"command": "bd prime || true"`,
-				`"command": "instill sync || true"`,
-				`"command": "command -v forge >/dev/null 2>&1 && forge sync-allowlist --check || true"`,
-				`"command": "command -v forge >/dev/null 2>&1 && forge upgrade --check || true"`,
-			},
-		},
-		{
-			path: filepath.Join(repoRoot, ".codex", "hooks.json"),
-			snippets: []string{
-				`"PreToolUse"`,
-				`"command": "./.claude/hooks/guard"`,
-				`"command": "bd prime || true"`,
-				`"command": "instill sync || true"`,
-				`"command": "command -v forge >/dev/null 2>&1 && forge sync-allowlist --check || true"`,
-				`"command": "command -v forge >/dev/null 2>&1 && forge upgrade --check || true"`,
-			},
-		},
-		{
 			path: filepath.Join(repoRoot, "templates", "common", "claude", "settings.json"),
 			snippets: []string{
 				`"PreToolUse"`,
@@ -83,33 +61,34 @@ func TestHookConfigsWireGuardAndNonBlockingSessionStart(t *testing.T) {
 	}
 }
 
-func TestSharedGuardMatchesTemplate(t *testing.T) {
-	t.Parallel()
-
-	repoRoot := repoRoot(t)
-	guardPath := filepath.Join(repoRoot, ".claude", "hooks", "guard")
-	templatePath := filepath.Join(repoRoot, "templates", "common", "claude", "hooks", "guard")
-
-	guard, err := os.ReadFile(guardPath)
-	if err != nil {
-		t.Fatalf("ReadFile(%s) error = %v", guardPath, err)
-	}
-	template, err := os.ReadFile(templatePath)
-	if err != nil {
-		t.Fatalf("ReadFile(%s) error = %v", templatePath, err)
-	}
-	if string(guard) != string(template) {
-		t.Fatalf("template guard drifted from repo-root guard")
-	}
-}
-
 func TestSharedGuardBlocksDenyFloorAndAllowsSafeCompound(t *testing.T) {
 	t.Parallel()
 
 	repoRoot := repoRoot(t)
-	guardPath := filepath.Join(repoRoot, ".claude", "hooks", "guard")
-	if _, err := os.Stat(guardPath); err != nil {
-		t.Fatalf("Stat(%s) error = %v", guardPath, err)
+	stageDir := t.TempDir()
+
+	guardSrc, err := os.ReadFile(filepath.Join(repoRoot, "templates", "common", "claude", "hooks", "guard"))
+	if err != nil {
+		t.Fatalf("ReadFile(template guard) error = %v", err)
+	}
+	guardPath := filepath.Join(stageDir, ".claude", "hooks", "guard")
+	if err := os.MkdirAll(filepath.Dir(guardPath), 0o755); err != nil {
+		t.Fatalf("MkdirAll(.claude/hooks) error = %v", err)
+	}
+	if err := os.WriteFile(guardPath, guardSrc, 0o755); err != nil {
+		t.Fatalf("WriteFile(guard) error = %v", err)
+	}
+
+	scanSrc, err := os.ReadFile(filepath.Join(repoRoot, "templates", "common", "forge", "hooks", "secret-scan.sh"))
+	if err != nil {
+		t.Fatalf("ReadFile(template secret-scan.sh) error = %v", err)
+	}
+	scanPath := filepath.Join(stageDir, ".forge", "hooks", "secret-scan.sh")
+	if err := os.MkdirAll(filepath.Dir(scanPath), 0o755); err != nil {
+		t.Fatalf("MkdirAll(.forge/hooks) error = %v", err)
+	}
+	if err := os.WriteFile(scanPath, scanSrc, 0o755); err != nil {
+		t.Fatalf("WriteFile(secret-scan.sh) error = %v", err)
 	}
 
 	tests := []struct {
@@ -159,7 +138,7 @@ func TestSharedGuardBlocksDenyFloorAndAllowsSafeCompound(t *testing.T) {
 				t.Fatalf("Marshal command payload error = %v", err)
 			}
 
-			status, output := runHookScript(t, repoRoot, guardPath, nil, string(payload))
+			status, output := runHookScript(t, stageDir, guardPath, nil, string(payload))
 			if status != tt.wantStatus {
 				t.Fatalf("status = %d, want %d, output = %s", status, tt.wantStatus, output)
 			}
@@ -174,7 +153,7 @@ func TestSecretScanBlocksExpandedD10Verbs(t *testing.T) {
 	t.Parallel()
 
 	repoRoot := repoRoot(t)
-	scriptPath := filepath.Join(repoRoot, ".claude", "hooks", "secret-scan.sh")
+	scriptPath := filepath.Join(repoRoot, ".forge", "hooks", "secret-scan.sh")
 
 	tests := []struct {
 		name        string

@@ -2,7 +2,7 @@
 
 setup() {
   repo_root="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
-  script_path="$repo_root/.claude/hooks/secret-scan.sh"
+  script_path="$repo_root/.forge/hooks/secret-scan.sh"
   guard_delegate_path="$repo_root/test/guard-delegates-secret-scan.sh"
 }
 

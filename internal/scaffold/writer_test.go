@@ -20,7 +20,7 @@ func TestWriterComposesCommonVanillaAndOverlayAssets(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl":                             {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base":                             {Data: []byte(".DS_Store\n")},
 		"templates/common/claude/settings.local.json.tmpl":            {Data: []byte("{\"project\":\"{{.ProjectName}}\"}\n")},
-		"templates/common/claude/hooks/secret-scan.sh":                {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":                 {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":                           {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":                            {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":                  {Data: []byte("package main\n\nconst Name = \"{{.ProjectName}}\"\n")},
@@ -64,7 +64,7 @@ func TestWriterComposesCommonVanillaAndOverlayAssets(t *testing.T) {
 		t.Fatalf("CLAUDE.md link target = %q, want %q", linkTarget, "AGENTS.md")
 	}
 
-	info, err := os.Stat(filepath.Join(tempDir, ".claude", "hooks", "secret-scan.sh"))
+	info, err := os.Stat(filepath.Join(tempDir, ".forge", "hooks", "secret-scan.sh"))
 	if err != nil {
 		t.Fatalf("Stat() error = %v", err)
 	}
@@ -82,7 +82,7 @@ func TestWriterFailsBeforeWritingPartialTemplatesOnMissingVariables(t *testing.T
 		"templates/common/AGENTS.md.tmpl":              {Data: []byte("{{.Undefined}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go":        {Data: []byte("package main\n")},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 	}
 
@@ -383,7 +383,7 @@ func TestWriterAllowsGitDirectoryFromPreinitializedRepo(t *testing.T) {
 	assets := fstest.MapFS{
 		"templates/common/AGENTS.md.tmpl":              {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base":              {Data: []byte(".DS_Store\n")},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -433,20 +433,10 @@ func assertFileContains(t *testing.T, path string, want string) {
 func TestTemplateSecretScanMatchesSharedScanner(t *testing.T) {
 	t.Parallel()
 
-	shared := readFile(t, filepath.Join("..", "..", ".claude", "hooks", "secret-scan.sh"))
-	template := readFile(t, filepath.Join("..", "..", "templates", "common", "claude", "hooks", "secret-scan.sh"))
+	shared := readFile(t, filepath.Join("..", "..", ".forge", "hooks", "secret-scan.sh"))
+	template := readFile(t, filepath.Join("..", "..", "templates", "common", "forge", "hooks", "secret-scan.sh"))
 	if template != shared {
 		t.Fatalf("template secret scanner drifted from shared scanner")
-	}
-}
-
-func TestTemplateGuardMatchesSharedGuard(t *testing.T) {
-	t.Parallel()
-
-	shared := readFile(t, filepath.Join("..", "..", ".claude", "hooks", "guard"))
-	template := readFile(t, filepath.Join("..", "..", "templates", "common", "claude", "hooks", "guard"))
-	if template != shared {
-		t.Fatalf("template guard drifted from shared guard")
 	}
 }
 
@@ -641,6 +631,8 @@ func TestMapOutputPath(t *testing.T) {
 		{input: "codex/hooks.json", want: filepath.Join(".codex", "hooks.json")},
 		{input: "opencode", want: ".opencode"},
 		{input: "opencode/plugins/foo.js", want: filepath.Join(".opencode", "plugins/foo.js")},
+		{input: "forge", want: ".forge"},
+		{input: "forge/hooks/secret-scan.sh", want: filepath.Join(".forge", "hooks/secret-scan.sh")},
 		{input: "mise", want: filepath.Join(".config", "mise")},
 		{input: "mise/conf.d/otel.toml", want: filepath.Join(".config", "mise", "conf.d/otel.toml")},
 		{input: "otel", want: ".otel"},
@@ -747,5 +739,60 @@ func TestWriterComposesAgentAddonOnlyWhenRequested(t *testing.T) {
 				t.Fatalf("router.go = %q, want no agent wiring", data)
 			}
 		})
+	}
+}
+
+func TestWriterSvelteKitGitignoreSecretScanAndNoOpencodeJsonc(t *testing.T) {
+	t.Parallel()
+
+	tempDir := t.TempDir()
+	vars, err := project.ResolveVariables(project.Input{
+		ProjectName: "Verify SvelteKit",
+		Language:    "typescript",
+		ProjectType: "frontend",
+		Stack:       "sveltekit",
+		APIBaseURL:  "http://localhost:8080",
+		AuthorName:  "CI Bot",
+		AuthorEmail: "ci@example.com",
+		Remote:      project.RemoteNone,
+	})
+	if err != nil {
+		t.Fatalf("ResolveVariables() error = %v", err)
+	}
+
+	writer := Writer{Assets: forge.Assets()}
+	if err := writer.Write(tempDir, vars); err != nil {
+		t.Fatalf("Write() error = %v", err)
+	}
+
+	gitignorePath := filepath.Join(tempDir, ".gitignore")
+	for _, want := range []string{
+		".agents/",
+		".claude/",
+		".codex/",
+		".cursor/",
+		".opencode/",
+		".DS_Store",
+		"._*",
+		".Spotlight-V100",
+		".Trashes",
+	} {
+		assertFileContains(t, gitignorePath, want)
+	}
+
+	if _, err := os.Stat(filepath.Join(tempDir, "opencode.jsonc")); !os.IsNotExist(err) {
+		t.Fatalf("opencode.jsonc must not be created (stat err = %v)", err)
+	}
+
+	info, err := os.Stat(filepath.Join(tempDir, ".forge", "hooks", "secret-scan.sh"))
+	if err != nil {
+		t.Fatalf("Stat(.forge/hooks/secret-scan.sh) error = %v", err)
+	}
+	if info.Mode().Perm() != 0o755 {
+		t.Fatalf(".forge/hooks/secret-scan.sh mode = %#o, want %#o", info.Mode().Perm(), fs.FileMode(0o755))
+	}
+
+	if _, err := os.Stat(filepath.Join(tempDir, ".claude", "hooks", "secret-scan.sh")); !os.IsNotExist(err) {
+		t.Fatalf(".claude/hooks/secret-scan.sh must not exist (stat err = %v)", err)
 	}
 }

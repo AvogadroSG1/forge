@@ -18,10 +18,9 @@ import (
 func testAssets() fstest.MapFS {
 	return fstest.MapFS{
 		"templates/common/claude/hooks/guard":              &fstest.MapFile{Data: []byte("#!/usr/bin/env bash\n# guard v1\n")},
-		"templates/common/claude/hooks/secret-scan.sh":     &fstest.MapFile{Data: []byte("#!/usr/bin/env bash\n# secret-scan v1\n")},
+		"templates/common/forge/hooks/secret-scan.sh":      &fstest.MapFile{Data: []byte("#!/usr/bin/env bash\n# secret-scan v1\n")},
 		"templates/common/claude/settings.json":            &fstest.MapFile{Data: []byte(`{"hooks":{}}` + "\n")},
 		"templates/common/codex/hooks.json":                &fstest.MapFile{Data: []byte(`{"hooks":{}}` + "\n")},
-		"templates/common/opencode.jsonc.tmpl":             &fstest.MapFile{Data: []byte(`{"lsp":{},"permission":{"bash":{"// BEGIN FORGE ALLOW v:2","// END FORGE ALLOW"}}}` + "\n")},
 		"templates/common/opencode/plugins/forge-hooks.js": &fstest.MapFile{Data: []byte(`export const ForgeHooks = async () => {};` + "\n")},
 		"templates/common/mise/conf.d/otel.toml":           &fstest.MapFile{Data: []byte("[env]\nOTEL_EXPORTER_OTLP_ENDPOINT = \"http://localhost:4318\"\n")},
 		"templates/common/otel/compose.yaml":               &fstest.MapFile{Data: []byte("name: forge-otel\n")},
@@ -413,13 +412,7 @@ func TestRunNeverWritesTemplateSyntaxToDisk(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Mirror the real repo: the opencode template carries Go-template expressions
-	// that are only valid after rendering with init parameters.
 	assets := testAssets()
-	assets["templates/common/opencode.jsonc.tmpl"] = &fstest.MapFile{
-		Data: []byte("{\n{{- if eq .Language \"go\" }}\n  \"lsp\": {\"gopls\": {}}\n{{- end }}\n}\n"),
-	}
-
 	status, err := Run(assets, dir, false)
 	if err != nil {
 		t.Fatalf("Run() error = %v", err)

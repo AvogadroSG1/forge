@@ -1,78 +1,33 @@
 {
   "skills": [
-    "ai-workflow/mpocock/code-rewview",
-    "ai-workflow/mpocock/codebase-design",
-    "ai-workflow/mpocock/domain-modeling",
-    "ai-workflow/mpocock/grill-me",
-    "ai-workflow/mpocock/grill-with-docs",
-    "ai-workflow/mpocock/grilling",
-    "ai-workflow/mpocock/handoff",
-    "ai-workflow/mpocock/implement",
-    "ai-workflow/mpocock/research",
-    "ai-workflow/mpocock/tdd",
-    "ai-workflow/mpocock/to-questionnaire",
-    "ai-workflow/mpocock/to-spec",
-    "ai-workflow/mpocock/to-tickets",
-    "ai-workflow/mpocock/wait-what",
-    "ai-workflow/mpocock/wayfinder",
-    "ai-workflow/mpocock/wizard",
-    "ai-workflow/mpocock/writing-for-agents",
+    "DevOps/github/git-pushing",
+    "ai-workflow/herdr",
     "ai-workflow/plannotator-compound",
     "ai-workflow/plannotator-setup-goal",
     "ai-workflow/plannotator-visual-explainer",
-    "ai-workflow/herdr",
-    "Devops/git/git-pushing",
-{{- if eq .Language "go" }}
-    "coding/golang/golang-cli",
-    "coding/golang/golang-code-style",
-    "coding/golang/golang-concurrency",
-    "coding/golang/golang-context",
-    "coding/golang/golang-continuous-integration",
-    "coding/golang/golang-data-structures",
-    "coding/golang/golang-dependency-injection",
-    "coding/golang/golang-dependency-management",
-    "coding/golang/golang-design-patterns",
-    "coding/golang/golang-documentation",
-    "coding/golang/golang-error-handling",
-    "coding/golang/golang-linter",
-{{- else if eq .Language "python" }}
-    "coding/python/python-anti-patterns",
-    "coding/python/python-code-style",
-    "coding/python/python-design-patterns",
-    "coding/python/python-error-handling",
-    "coding/python/python-observability",
-    "coding/python/python-packaging",
-    "coding/python/python-performance-optimization",
-    "coding/python/python-project-structure",
-    "coding/python/python-testing-patterns",
-    "coding/python/python-type-safety",
-    "coding/python/uv-package-manager",
-{{- else if eq .Language "csharp" }}
-    "coding/dotnet/csharp",
-    "coding/dotnet/csharp-scripts",
-    "coding/dotnet/dotnet-backend-patterns",
-    "coding/dotnet/dotnet-test-frameworks",
-    "coding/dotnet/dotnet-webapi",
-    "coding/dotnet/run-tests",
-    "coding/dotnet/technology-selection",
-    "coding/dotnet/test-anti-patterns",
-    "coding/dotnet/test-gap-analysis",
-    "coding/dotnet/test-smell-detection",
-    "coding/dotnet/writing-mstest-tests",
-{{- else if eq .Language "typescript" }}
-    "coding/front-end/accessibility",
+{{- if eq .Language "typescript" }}
     "coding/front-end/frontend-design",
-    "coding/front-end/interaction-design",
-    "coding/front-end/modern-javascript-patterns",
-    "coding/front-end/nodejs-backend-patterns",
-    "coding/front-end/responsive-design",
-    "coding/front-end/typescript-advanced-types",
-    "coding/front-end/visual-design-foundations",
-    "coding/front-end/web-component-design",
 {{- end }}
-    "productivity/mermaid",
-    "productivity/obsidian/obsidian-bases",
-    "productivity/obsidian/obsidian-cli",
-    "productivity/obsidian/obsidian-markdown"
+    "productivity/mermaid/mermaid-architecture-review",
+    "productivity/mermaid/mermaid-base",
+    "productivity/mermaid/mermaid-diagram-builder",
+    "productivity/mermaid/mermaid-preview-refinement",
+    "productivity/mermaid/mermaid-publishing"
+  ],
+  "plugins": [
+    "mattpocock/mattpocock-skills",
+    "obsidian-skills/obsidian",
+{{- if eq .Language "go" }}
+    "go-skills",
+{{- else if eq .Language "python" }}
+    "python-skills",
+{{- else if eq .Language "csharp" }}
+    "dotnet-skills",
+{{- else if eq .Language "typescript" }}
+    "addy-web-quality-skills/web-quality-skills",
+    "claude-code-workflows/javascript-typescript",
+    "claude-code-workflows/ui-design",
+{{- end }}
+    "peters-bdd-orchestrator"
   ]
 }

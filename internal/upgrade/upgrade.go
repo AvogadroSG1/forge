@@ -10,13 +10,12 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
-	"text/template"
 
 	"forge/internal/allowlist"
 	"forge/internal/hookcfg"
 )
 
-const Version = 12
+const Version = 13
 
 const versionFile = ".forge-infra-version"
 
@@ -32,7 +31,7 @@ type managedFile struct {
 // below, which own the write-path behavior for each entry.
 var managedFiles = []managedFile{
 	{src: "templates/common/claude/hooks/guard", dest: ".claude/hooks/guard", mode: 0o755},
-	{src: "templates/common/claude/hooks/secret-scan.sh", dest: ".claude/hooks/secret-scan.sh", mode: 0o755},
+	{src: "templates/common/forge/hooks/secret-scan.sh", dest: ".forge/hooks/secret-scan.sh", mode: 0o755},
 	{src: "templates/common/claude/settings.json", dest: ".claude/settings.json", mode: 0o644},
 	{src: "templates/common/codex/hooks.json", dest: ".codex/hooks.json", mode: 0o644},
 	{src: "templates/common/opencode/plugins/forge-hooks.js", dest: ".opencode/plugins/forge-hooks.js", mode: 0o644},
@@ -45,7 +44,7 @@ var managedFiles = []managedFile{
 // blind byte-copy from the embedded template is always safe.
 var whollyOwnedFiles = []managedFile{
 	{src: "templates/common/claude/hooks/guard", dest: ".claude/hooks/guard", mode: 0o755},
-	{src: "templates/common/claude/hooks/secret-scan.sh", dest: ".claude/hooks/secret-scan.sh", mode: 0o755},
+	{src: "templates/common/forge/hooks/secret-scan.sh", dest: ".forge/hooks/secret-scan.sh", mode: 0o755},
 	{src: "templates/common/opencode/plugins/forge-hooks.js", dest: ".opencode/plugins/forge-hooks.js", mode: 0o644},
 	{src: "templates/common/mise/conf.d/otel.toml", dest: ".config/mise/conf.d/otel.toml", mode: 0o644},
 	{src: "templates/common/otel/compose.yaml", dest: ".otel/compose.yaml", mode: 0o644},
@@ -135,20 +134,12 @@ func RunWith(assets fs.FS, targetDir string, opts Options) (Status, error) {
 		}
 	}
 
-	// Read the manifest once: used for opencode render-if-missing below, and
-	// (when absent) drives the backfill-by-inference decision further down.
+	// Read the manifest once: used for container files and add-on steps below,
+	// and (when absent) drives the backfill-by-inference decision further down.
 	// Errors here are informational only — a missing/unreadable manifest is
 	// the ordinary legacy-repo case, not a failure.
 	m, manifestErr := ReadManifest(targetDir)
 	if status.Stale && manifestErr == nil {
-		rendered, err := renderOpencodeIfMissing(assets, targetDir, m)
-		if err != nil {
-			return Status{}, err
-		}
-		if rendered {
-			status.Updated = append(status.Updated, "opencode.jsonc")
-		}
-
 		added, err := addContainerFilesIfMissing(assets, targetDir, m)
 		if err != nil {
 			return Status{}, err
@@ -273,47 +264,6 @@ func reconcileOrWriteCoOwned(assets fs.FS, targetDir string, mf managedFile) (ch
 	return true, nil
 }
 
-// renderOpencodeIfMissing renders templates/common/opencode.jsonc.tmpl using
-// m's params and writes it to <targetDir>/opencode.jsonc, but only when that
-// file does not already exist — it is co-owned and hand-edited once
-// present, so upgrade never touches it again.
-func renderOpencodeIfMissing(assets fs.FS, targetDir string, m Manifest) (bool, error) {
-	dest := filepath.Join(targetDir, "opencode.jsonc")
-	if _, err := os.Stat(dest); err == nil {
-		return false, nil
-	} else if !os.IsNotExist(err) {
-		return false, fmt.Errorf("stat opencode.jsonc: %w", err)
-	}
-
-	data, err := fs.ReadFile(assets, "templates/common/opencode.jsonc.tmpl")
-	if err != nil {
-		return false, fmt.Errorf("read embedded opencode.jsonc.tmpl: %w", err)
-	}
-
-	tmpl, err := template.New("opencode.jsonc.tmpl").Option("missingkey=error").Parse(string(data))
-	if err != nil {
-		return false, fmt.Errorf("parse opencode.jsonc.tmpl: %w", err)
-	}
-
-	var rendered bytes.Buffer
-	if err := tmpl.Execute(&rendered, struct {
-		Language        string
-		Frontend        string
-		IncludePersonal bool
-	}{
-		Language:        m.Language,
-		Frontend:        m.Frontend,
-		IncludePersonal: m.IncludePersonal,
-	}); err != nil {
-		return false, fmt.Errorf("render opencode.jsonc.tmpl: %w", err)
-	}
-
-	if err := os.WriteFile(dest, rendered.Bytes(), 0o644); err != nil {
-		return false, fmt.Errorf("write opencode.jsonc: %w", err)
-	}
-	return true, nil
-}
-
 // backfillManifestFromAllowlist attempts to reconstruct init params for a
 // legacy repo (marker only, no manifest) by inferring them from its managed
 // allowlist block in .claude/settings.local.json. It never guesses: any
@@ -358,6 +308,8 @@ func writeLegacyMarker(targetDir string) error {
 
 func validateForgeRepo(targetDir string) error {
 	markers := []string{
+		filepath.Join(targetDir, ".forge", "manifest.json"),
+		filepath.Join(targetDir, ".forge", "hooks", "secret-scan.sh"),
 		filepath.Join(targetDir, ".claude", "hooks", "guard"),
 		filepath.Join(targetDir, ".forge-infra-version"),
 		filepath.Join(targetDir, ".claude", "settings.json"),

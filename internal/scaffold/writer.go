@@ -225,6 +225,10 @@ func mapOutputPath(path string) string {
 		return ".opencode"
 	case strings.HasPrefix(path, "opencode/"):
 		return filepath.Join(".opencode", strings.TrimPrefix(path, "opencode/"))
+	case path == "forge":
+		return ".forge"
+	case strings.HasPrefix(path, "forge/"):
+		return filepath.Join(".forge", strings.TrimPrefix(path, "forge/"))
 	case path == "mise":
 		return ".config/mise"
 	case strings.HasPrefix(path, "mise/"):

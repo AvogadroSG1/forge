@@ -216,27 +216,8 @@ func runSyncAllowlist(args []string, assets fs.FS) error {
 		return err
 	}
 
-	opencodePath := filepath.Join(cwd, "opencode.jsonc")
-	if _, err := os.Stat(opencodePath); os.IsNotExist(err) {
-		opencodePath = filepath.Join(cwd, "opencode.json")
-	}
-	var opencodeStale bool
-	if opencodeData, opencodeErr := os.ReadFile(opencodePath); opencodeErr == nil {
-		opencodeLang, opencodeLangErr := allowlist.InferLanguage(string(opencodeData))
-		if opencodeLangErr != nil {
-			opencodeLang = language
-		}
-		opencodeBlock, opencodeBlockErr := allowlist.CanonicalBlockOpenCode(assets, opencodeLang, allowlist.InferFrontend(string(opencodeData)), includePersonal)
-		if opencodeBlockErr == nil {
-			ocStatus, ocErr := allowlist.Sync(opencodePath, opencodeBlock, checkOnly)
-			if ocErr == nil {
-				opencodeStale = ocStatus.Stale
-			}
-		}
-	}
-
 	if checkOnly {
-		if claudeStatus.Stale || opencodeStale {
+		if claudeStatus.Stale {
 			fmt.Printf("allowlist is %d version(s) behind; run forge sync-allowlist\n", claudeStatus.Embedded-claudeStatus.CurrentVersion)
 		}
 		return nil

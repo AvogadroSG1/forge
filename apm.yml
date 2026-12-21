@@ -1,21 +1,17 @@
 name: forge
 version: 0.1.0
 targets:
-  - claude
+  - agent-skills
   - codex
 dependencies:
   apm:
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/writing-skills
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/diagnosing-bugs
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/improve-codebase-architecture
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/triage
-    - /Users/poconnor/peter_code/ai_support/skills/DevOps/git/git-pushing
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/domain-modeling
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/to-tickets
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/to-spec
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/codebase-design
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/grill-with-docs
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/implement
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/tdd
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/handoff
-    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/mpocock/resolving-merge-conflicts
+    - /Users/poconnor/peter_code/ai_support/skills/DevOps/github/git-pushing
+    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/herdr
+    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/plannotator-compound
+    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/plannotator-setup-goal
+    - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/plannotator-visual-explainer
+    - git: https://github.com/avogadrosg1/go-skills.git
+      ref: 26b727abaa774afc74834eb165d00121b154166e
+    - /Users/poconnor/peter_code/ai_support/plugins/marketplaces/mattpocock
+    - /Users/poconnor/peter_code/ai_support/plugins/peters-bdd-orchestrator
+  mcp: []

@@ -18,6 +18,8 @@ import (
 	"forge/internal/upgrade"
 )
 
+const defaultInstillTargets = "agent-skills,codex"
+
 type Initializer struct {
 	Writer scaffold.Writer
 	Runner delegate.Runner
@@ -59,7 +61,7 @@ func (i Initializer) Run(ctx context.Context, targetDir string, vars project.Var
 		return failWithRecovery(targetDir, "infra version stamp", err)
 	}
 
-	skills, err := readSeedSkills(i.Writer.Assets, vars.Language)
+	seed, err := readSeedManifest(i.Writer.Assets, vars.Language)
 	if err != nil {
 		return failWithRecovery(targetDir, "skill seed render", err)
 	}
@@ -88,14 +90,18 @@ func (i Initializer) Run(ctx context.Context, targetDir string, vars project.Var
 				// usable and self-heals later via `instill bootstrap && instill sync`.
 				fmt.Fprintf(os.Stderr, "skipping skill setup: instill bootstrap failed: %v\n", err)
 			} else {
-				initializedSkills, err := runInstillInit(ctx, i.Runner, targetDir, skills)
+				initializedSkills, err := runInstillInit(ctx, i.Runner, targetDir, seed.Skills)
 				if err != nil {
 					return failWithRecovery(targetDir, "instill init", err)
 				}
-				if len(initializedSkills) > 0 {
-					if err := i.Runner.Run(ctx, targetDir, "instill pick plugin", "instill", "pick", "--type", "plugin", "peters-bdd-orchestrator"); err != nil {
+				var pickedPlugins []string
+				if len(initializedSkills) > 0 || (len(seed.Skills) == 0 && len(seed.Plugins) > 0) {
+					pickedPlugins, err = runInstillPickPlugins(ctx, i.Runner, targetDir, seed.Plugins)
+					if err != nil {
 						return failWithRecovery(targetDir, "instill pick plugin", err)
 					}
+				}
+				if len(initializedSkills) > 0 || len(pickedPlugins) > 0 {
 					if err := i.Runner.Run(ctx, targetDir, "instill sync", "instill", "sync"); err != nil {
 						return failWithRecovery(targetDir, "instill sync", err)
 					}
@@ -147,38 +153,46 @@ func (i Initializer) Run(ctx context.Context, targetDir string, vars project.Var
 }
 
 type skillManifest struct {
-	Skills []string `json:"skills"`
+	Skills  []string `json:"skills"`
+	Plugins []string `json:"plugins,omitempty"`
 }
 
-func readSeedSkills(assets fs.FS, language string) ([]string, error) {
+func readSeedManifest(assets fs.FS, language string) (skillManifest, error) {
 	data, err := fs.ReadFile(assets, "templates/seed/skills.json.tmpl")
 	if err != nil {
-		return nil, err
+		return skillManifest{}, err
 	}
 
 	tmpl, err := template.New("skills.json.tmpl").Option("missingkey=error").Parse(string(data))
 	if err != nil {
-		return nil, err
+		return skillManifest{}, err
 	}
 
 	var rendered bytes.Buffer
 	if err := tmpl.Execute(&rendered, struct{ Language string }{Language: strings.TrimSpace(language)}); err != nil {
-		return nil, err
+		return skillManifest{}, err
 	}
 
 	var manifest skillManifest
 	if err := json.Unmarshal(rendered.Bytes(), &manifest); err != nil {
-		return nil, fmt.Errorf("parse skill seed: %w", err)
+		return skillManifest{}, fmt.Errorf("parse skill seed: %w", err)
 	}
-	if len(manifest.Skills) == 0 {
-		return nil, fmt.Errorf("skill seed is empty")
+	if len(manifest.Skills) == 0 && len(manifest.Plugins) == 0 {
+		return skillManifest{}, fmt.Errorf("skill seed is empty")
 	}
 
-	return manifest.Skills, nil
+	return manifest, nil
 }
 
 func runInstillInit(ctx context.Context, runner delegate.Runner, targetDir string, skills []string) ([]string, error) {
-	if err := runner.Run(ctx, targetDir, "instill init", "instill", "init", "--force", "--skills", strings.Join(skills, ","), "--targets", "claude,codex,opencode"); err == nil {
+	if len(skills) == 0 {
+		if err := runner.Run(ctx, targetDir, "instill init", "instill", "init", "--force", "--targets", defaultInstillTargets); err != nil {
+			return nil, err
+		}
+		return nil, nil
+	}
+
+	if err := runner.Run(ctx, targetDir, "instill init", "instill", "init", "--force", "--skills", strings.Join(skills, ","), "--targets", defaultInstillTargets); err == nil {
 		return skills, nil
 	} else if len(skills) == 1 {
 		return nil, err
@@ -190,7 +204,7 @@ func runInstillInit(ctx context.Context, runner delegate.Runner, targetDir strin
 	initialized := make([]string, 0, len(skills))
 	for _, skill := range skills {
 		stepName := fmt.Sprintf("instill init (%s)", skill)
-		if skillErr := runner.Run(ctx, targetDir, stepName, "instill", "init", "--force", "--skills", skill, "--targets", "claude,codex,opencode"); skillErr != nil {
+		if skillErr := runner.Run(ctx, targetDir, stepName, "instill", "init", "--force", "--skills", skill, "--targets", defaultInstillTargets); skillErr != nil {
 			continue
 		}
 		initialized = append(initialized, skill)
@@ -199,11 +213,35 @@ func runInstillInit(ctx context.Context, runner delegate.Runner, targetDir strin
 		return nil, nil
 	}
 
-	if err := runner.Run(ctx, targetDir, "instill init (retry)", "instill", "init", "--force", "--skills", strings.Join(initialized, ","), "--targets", "claude,codex,opencode"); err != nil {
+	if err := runner.Run(ctx, targetDir, "instill init (retry)", "instill", "init", "--force", "--skills", strings.Join(initialized, ","), "--targets", defaultInstillTargets); err != nil {
 		return nil, err
 	}
 
 	return initialized, nil
+}
+
+func runInstillPickPlugins(ctx context.Context, runner delegate.Runner, targetDir string, plugins []string) ([]string, error) {
+	if len(plugins) == 0 {
+		return nil, nil
+	}
+
+	args := append([]string{"pick", "--type", "plugin"}, plugins...)
+	if err := runner.Run(ctx, targetDir, "instill pick plugin", "instill", args...); err == nil {
+		return plugins, nil
+	} else if len(plugins) == 1 {
+		return nil, err
+	}
+
+	picked := make([]string, 0, len(plugins))
+	for _, plugin := range plugins {
+		stepName := fmt.Sprintf("instill pick plugin (%s)", plugin)
+		if pluginErr := runner.Run(ctx, targetDir, stepName, "instill", "pick", "--type", "plugin", plugin); pluginErr != nil {
+			continue
+		}
+		picked = append(picked, plugin)
+	}
+
+	return picked, nil
 }
 
 func cleanupEmptyToolDirs(targetDir string) error {

@@ -140,7 +140,7 @@ func TestUpgradePreservesCoOwnedConfigEndToEnd(t *testing.T) {
 	}
 
 	// No file written by the upgrade may contain template syntax.
-	for _, rel := range []string{".claude/settings.json", ".codex/hooks.json", "opencode.jsonc"} {
+	for _, rel := range []string{".claude/settings.json", ".codex/hooks.json"} {
 		data, err := os.ReadFile(filepath.Join(repoDir, filepath.FromSlash(rel)))
 		if err != nil {
 			t.Fatal(err)

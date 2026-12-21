@@ -17,7 +17,7 @@ pre-commit:
   parallel: true
   commands:
     secret-scan:
-      run: ./.claude/hooks/secret-scan.sh scan-staged
+      run: ./.forge/hooks/secret-scan.sh scan-staged
     lint:
       run: mise run lint
     fmt:

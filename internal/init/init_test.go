@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -12,7 +13,9 @@ import (
 	"testing/fstest"
 
 	"forge"
+	"forge/internal/delegate"
 	"forge/internal/project"
+	"forge/internal/remote"
 	"forge/internal/scaffold"
 	"forge/internal/upgrade"
 )
@@ -26,9 +29,9 @@ func TestInitializerRunsPhaseOneThenDelegatesThenRemote(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl": {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base": {Data: []byte(".DS_Store\n")},
 		"templates/seed/skills.json.tmpl": {
-			Data: []byte("{\"skills\":[\"golang-cli\",\"mise\"]}\n"),
+			Data: []byte("{\"skills\":[\"golang-cli\",\"mise\"],\"plugins\":[\"peters-bdd-orchestrator\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -73,7 +76,7 @@ func TestInitializerRunsPhaseOneThenDelegatesThenRemote(t *testing.T) {
 		t.Fatalf("step order = %#v, want %#v", got, want)
 	}
 
-	assertRecordedStepArgs(t, runner.steps, "instill init", "init", "--force", "--skills", "golang-cli,mise", "--targets", "claude,codex,opencode")
+	assertRecordedStepArgs(t, runner.steps, "instill init", "init", "--force", "--skills", "golang-cli,mise", "--targets", "agent-skills,codex")
 	assertRecordedStepArgs(t, runner.steps, "mise trust", "trust", "--all")
 }
 
@@ -88,7 +91,7 @@ func TestInitializerStampsForgeManifest(t *testing.T) {
 		"templates/seed/skills.json.tmpl": {
 			Data: []byte("{\"skills\":[\"golang-cli\",\"mise\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -143,9 +146,9 @@ func TestInitializerRunsUvSyncForPythonProjects(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl": {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base": {Data: []byte(".DS_Store\n")},
 		"templates/seed/skills.json.tmpl": {
-			Data: []byte("{\"skills\":[\"mise\"]}\n"),
+			Data: []byte("{\"skills\":[\"mise\"],\"plugins\":[\"peters-bdd-orchestrator\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh":          {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":           {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":                     {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Python.gitignore":                  {Data: []byte("__pycache__/\n")},
 		"templates/golden/python-cli-typer/pyproject.toml.tmpl": {Data: []byte("[project]\nname = \"app\"\n")},
@@ -204,7 +207,7 @@ func TestInitializerPassesSeedSkillsToInstillInit(t *testing.T) {
 		"templates/seed/skills.json.tmpl": {
 			Data: []byte("{\"skills\":[\"golang-cli\",\"mise\",\"brainstorming\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -229,7 +232,7 @@ func TestInitializerPassesSeedSkillsToInstillInit(t *testing.T) {
 	}
 
 	assertRecordedStepArgs(t, runner.steps, "instill init",
-		"init", "--force", "--skills", "golang-cli,mise,brainstorming", "--targets", "claude,codex,opencode")
+		"init", "--force", "--skills", "golang-cli,mise,brainstorming", "--targets", "agent-skills,codex")
 }
 
 func TestInitializerFallsBackToPerSkillInstillInitWhenCombinedInitFails(t *testing.T) {
@@ -258,7 +261,7 @@ func TestInitializerFallsBackToPerSkillInstillInitWhenCombinedInitFails(t *testi
 		"templates/seed/skills.json.tmpl": {
 			Data: []byte("{\"skills\":[\"golang-cli\",\"writing-rules\",\"mise\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -283,15 +286,15 @@ func TestInitializerFallsBackToPerSkillInstillInitWhenCombinedInitFails(t *testi
 	}
 
 	assertRecordedStepArgs(t, runner.steps, "instill init",
-		"init", "--force", "--skills", "golang-cli,writing-rules,mise", "--targets", "claude,codex,opencode")
+		"init", "--force", "--skills", "golang-cli,writing-rules,mise", "--targets", "agent-skills,codex")
 	assertRecordedStepArgs(t, runner.steps, "instill init (golang-cli)",
-		"init", "--force", "--skills", "golang-cli", "--targets", "claude,codex,opencode")
+		"init", "--force", "--skills", "golang-cli", "--targets", "agent-skills,codex")
 	assertRecordedStepArgs(t, runner.steps, "instill init (writing-rules)",
-		"init", "--force", "--skills", "writing-rules", "--targets", "claude,codex,opencode")
+		"init", "--force", "--skills", "writing-rules", "--targets", "agent-skills,codex")
 	assertRecordedStepArgs(t, runner.steps, "instill init (mise)",
-		"init", "--force", "--skills", "mise", "--targets", "claude,codex,opencode")
+		"init", "--force", "--skills", "mise", "--targets", "agent-skills,codex")
 	assertRecordedStepArgs(t, runner.steps, "instill init (retry)",
-		"init", "--force", "--skills", "golang-cli,mise", "--targets", "claude,codex,opencode")
+		"init", "--force", "--skills", "golang-cli,mise", "--targets", "agent-skills,codex")
 
 	if !hasStep(runner.steps, "instill sync") {
 		t.Fatalf("instill sync should run after successful fallback init: %#v", runner.stepNames())
@@ -316,7 +319,7 @@ func TestInitializerContinuesWhenNoSeedSkillsCanBeInitialized(t *testing.T) {
 		"templates/seed/skills.json.tmpl": {
 			Data: []byte("{\"skills\":[\"executing-plans\",\"mise\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -363,7 +366,7 @@ func TestInitializerSkipsSkillSetupWhenInstillBootstrapFails(t *testing.T) {
 		"templates/seed/skills.json.tmpl": {
 			Data: []byte("{\"skills\":[\"mise\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -406,9 +409,9 @@ func TestInitializeInstillPlugin(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl": {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base": {Data: []byte(".DS_Store\n")},
 		"templates/seed/skills.json.tmpl": {
-			Data: []byte("{\"skills\":[\"golang-cli\",\"mise\"]}\n"),
+			Data: []byte("{\"skills\":[\"golang-cli\",\"mise\"],\"plugins\":[\"peters-bdd-orchestrator\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -461,69 +464,136 @@ func TestInitializeInstillPlugin(t *testing.T) {
 	}
 }
 
-func TestReadSeedSkills(t *testing.T) {
+func TestInitializerFallsBackToPerPluginPickWhenCombinedPickFails(t *testing.T) {
 	t.Parallel()
 
-	universalWant := []string{
-		"ai-workflow/mpocock/code-rewview",
-		"ai-workflow/mpocock/codebase-design",
-		"ai-workflow/mpocock/domain-modeling",
-		"ai-workflow/mpocock/grill-me",
-		"ai-workflow/mpocock/grill-with-docs",
-		"ai-workflow/mpocock/grilling",
-		"ai-workflow/mpocock/handoff",
-		"ai-workflow/mpocock/implement",
-		"ai-workflow/mpocock/research",
-		"ai-workflow/mpocock/tdd",
-		"ai-workflow/mpocock/to-questionnaire",
-		"ai-workflow/mpocock/to-spec",
-		"ai-workflow/mpocock/to-tickets",
-		"ai-workflow/mpocock/wait-what",
-		"ai-workflow/mpocock/wayfinder",
-		"ai-workflow/mpocock/wizard",
-		"ai-workflow/mpocock/writing-for-agents",
+	tempDir := t.TempDir()
+	runner := &recordingRunner{
+		failRun: func(step string, command string, args []string) error {
+			if command != "instill" || len(args) == 0 || args[0] != "pick" {
+				return nil
+			}
+			switch {
+			case step == "instill pick plugin":
+				return errors.New("combined pick failed")
+			case lastArg(args) == "broken/plugin":
+				return errors.New("plugin not found")
+			default:
+				return nil
+			}
+		},
+	}
+	writer := scaffold.Writer{Assets: fstest.MapFS{
+		"templates/common/AGENTS.md.tmpl": {Data: []byte("Project {{.ProjectName}}\n")},
+		"templates/common/gitignore.base": {Data: []byte(".DS_Store\n")},
+		"templates/seed/skills.json.tmpl": {
+			Data: []byte("{\"skills\":[\"ai-workflow/herdr\"],\"plugins\":[\"go-skills\",\"broken/plugin\",\"peters-bdd-orchestrator\"]}\n"),
+		},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
+		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
+		"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
+	}}
+	init := Initializer{Writer: writer, Runner: runner}
+
+	vars, err := project.ResolveVariables(project.Input{
+		ProjectName: "Sample App",
+		Language:    "go",
+		ProjectType: "cli",
+		Stack:       "go-cli-cobra",
+		AuthorName:  "Ada Lovelace",
+		AuthorEmail: "ada@example.com",
+		Remote:      project.RemoteNone,
+	})
+	if err != nil {
+		t.Fatalf("ResolveVariables() error = %v", err)
+	}
+
+	if err := init.Run(context.Background(), tempDir, vars); err != nil {
+		t.Fatalf("Run() error = %v", err)
+	}
+
+	assertRecordedStepArgs(t, runner.steps, "instill pick plugin",
+		"pick", "--type", "plugin", "go-skills", "broken/plugin", "peters-bdd-orchestrator")
+	assertRecordedStepArgs(t, runner.steps, "instill pick plugin (go-skills)",
+		"pick", "--type", "plugin", "go-skills")
+	assertRecordedStepArgs(t, runner.steps, "instill pick plugin (broken/plugin)",
+		"pick", "--type", "plugin", "broken/plugin")
+	assertRecordedStepArgs(t, runner.steps, "instill pick plugin (peters-bdd-orchestrator)",
+		"pick", "--type", "plugin", "peters-bdd-orchestrator")
+
+	if !hasStep(runner.steps, "instill sync") {
+		t.Fatalf("instill sync should run after successful fallback plugin pick: %#v", runner.stepNames())
+	}
+}
+
+func TestReadSeedManifest(t *testing.T) {
+	t.Parallel()
+
+	universalSkillsWant := []string{
+		"DevOps/github/git-pushing",
+		"ai-workflow/herdr",
 		"ai-workflow/plannotator-compound",
 		"ai-workflow/plannotator-setup-goal",
 		"ai-workflow/plannotator-visual-explainer",
-		"ai-workflow/herdr",
-		"Devops/git/git-pushing",
-		"productivity/mermaid",
-		"productivity/obsidian/obsidian-bases",
-		"productivity/obsidian/obsidian-cli",
-		"productivity/obsidian/obsidian-markdown",
+		"productivity/mermaid/mermaid-architecture-review",
+		"productivity/mermaid/mermaid-base",
+		"productivity/mermaid/mermaid-diagram-builder",
+		"productivity/mermaid/mermaid-preview-refinement",
+		"productivity/mermaid/mermaid-publishing",
+	}
+	universalPluginsWant := []string{
+		"mattpocock/mattpocock-skills",
+		"obsidian-skills/obsidian",
+		"peters-bdd-orchestrator",
 	}
 
 	languages := []string{"go", "python", "csharp", "typescript"}
 
-	t.Run("UniversalSkillsPresent", func(t *testing.T) {
+	t.Run("UniversalSkillsAndPluginsPresent", func(t *testing.T) {
 		for _, lang := range languages {
-			skills, err := readSeedSkills(forge.Assets(), lang)
+			manifest, err := readSeedManifest(forge.Assets(), lang)
 			if err != nil {
-				t.Fatalf("readSeedSkills(%s) error = %v", lang, err)
+				t.Fatalf("readSeedManifest(%s) error = %v", lang, err)
 			}
-			for _, want := range universalWant {
-				if !slices.Contains(skills, want) {
-					t.Errorf("readSeedSkills(%s) missing universal skill %q", lang, want)
+			for _, want := range universalSkillsWant {
+				if !slices.Contains(manifest.Skills, want) {
+					t.Errorf("readSeedManifest(%s) missing universal skill %q", lang, want)
+				}
+			}
+			for _, want := range universalPluginsWant {
+				if !slices.Contains(manifest.Plugins, want) {
+					t.Errorf("readSeedManifest(%s) missing universal plugin %q", lang, want)
 				}
 			}
 		}
 	})
 
 	t.Run("ObsoleteSkillsAbsent", func(t *testing.T) {
+		obsoletePrefixes := []string{
+			"superpowers/",
+			"ai-workflow/mattpocock/",
+			"ai-workflow/mpocock/",
+			"ai-workflow/hookify/",
+			"coding/golang/",
+			"coding/python/",
+			"coding/dotnet/",
+			"Devops/git/",
+			"productivity/obsidian/",
+		}
 		for _, lang := range languages {
-			skills, err := readSeedSkills(forge.Assets(), lang)
+			manifest, err := readSeedManifest(forge.Assets(), lang)
 			if err != nil {
-				t.Fatalf("readSeedSkills(%s) error = %v", lang, err)
+				t.Fatalf("readSeedManifest(%s) error = %v", lang, err)
 			}
-			for _, skill := range skills {
-				if strings.HasPrefix(skill, "superpowers/") {
-					t.Errorf("readSeedSkills(%s) contains obsolete superpowers skill %q", lang, skill)
+			for _, skill := range manifest.Skills {
+				for _, prefix := range obsoletePrefixes {
+					if strings.HasPrefix(skill, prefix) {
+						t.Errorf("readSeedManifest(%s) contains obsolete skill %q (prefix %q)", lang, skill, prefix)
+					}
 				}
-				if strings.HasPrefix(skill, "ai-workflow/mattpocock/") {
-					t.Errorf("readSeedSkills(%s) contains obsolete mattpocock skill %q", lang, skill)
-				}
-				if strings.HasPrefix(skill, "ai-workflow/hookify/") {
-					t.Errorf("readSeedSkills(%s) contains obsolete hookify skill %q", lang, skill)
+				if skill == "productivity/mermaid" {
+					t.Errorf("readSeedManifest(%s) contains obsolete bare skill %q", lang, skill)
 				}
 			}
 		}
@@ -531,63 +601,58 @@ func TestReadSeedSkills(t *testing.T) {
 
 	t.Run("LanguageSlicesRetained", func(t *testing.T) {
 		type langTest struct {
-			lang             string
-			retainedSkills   []string
-			disallowedPrefix string
+			lang              string
+			wantSkills        []string
+			wantPlugins       []string
+			disallowedPlugins []string
 		}
 
 		tests := []langTest{
 			{
-				lang: "go",
-				retainedSkills: []string{
-					"coding/golang/golang-cli",
-					"coding/golang/golang-code-style",
-					"coding/golang/golang-linter",
-				},
-				disallowedPrefix: "coding/python/",
+				lang:              "go",
+				wantPlugins:       []string{"go-skills"},
+				disallowedPlugins: []string{"python-skills", "dotnet-skills", "claude-code-workflows/javascript-typescript"},
 			},
 			{
-				lang: "python",
-				retainedSkills: []string{
-					"coding/python/python-anti-patterns",
-					"coding/python/python-code-style",
-					"coding/python/uv-package-manager",
-				},
-				disallowedPrefix: "coding/golang/",
+				lang:              "python",
+				wantPlugins:       []string{"python-skills"},
+				disallowedPlugins: []string{"go-skills", "dotnet-skills", "claude-code-workflows/javascript-typescript"},
 			},
 			{
-				lang: "csharp",
-				retainedSkills: []string{
-					"coding/dotnet/csharp",
-					"coding/dotnet/dotnet-backend-patterns",
-					"coding/dotnet/writing-mstest-tests",
-				},
-				disallowedPrefix: "coding/golang/",
+				lang:              "csharp",
+				wantPlugins:       []string{"dotnet-skills"},
+				disallowedPlugins: []string{"go-skills", "python-skills", "claude-code-workflows/javascript-typescript"},
 			},
 			{
-				lang: "typescript",
-				retainedSkills: []string{
-					"coding/front-end/accessibility",
-					"coding/front-end/frontend-design",
-					"coding/front-end/web-component-design",
+				lang:       "typescript",
+				wantSkills: []string{"coding/front-end/frontend-design"},
+				wantPlugins: []string{
+					"addy-web-quality-skills/web-quality-skills",
+					"claude-code-workflows/javascript-typescript",
+					"claude-code-workflows/ui-design",
 				},
-				disallowedPrefix: "coding/golang/",
+				disallowedPlugins: []string{"go-skills", "python-skills", "dotnet-skills"},
 			},
 		}
 
 		for _, tc := range tests {
-			skills, err := readSeedSkills(forge.Assets(), tc.lang)
+			manifest, err := readSeedManifest(forge.Assets(), tc.lang)
 			if err != nil {
-				t.Fatalf("readSeedSkills(%s) error = %v", tc.lang, err)
+				t.Fatalf("readSeedManifest(%s) error = %v", tc.lang, err)
 			}
-			for _, want := range tc.retainedSkills {
-				if !slices.Contains(skills, want) {
-					t.Errorf("readSeedSkills(%s) missing retained language skill %q", tc.lang, want)
+			for _, want := range tc.wantSkills {
+				if !slices.Contains(manifest.Skills, want) {
+					t.Errorf("readSeedManifest(%s) missing language skill %q", tc.lang, want)
 				}
 			}
-			for _, skill := range skills {
-				if strings.HasPrefix(skill, tc.disallowedPrefix) {
-					t.Errorf("readSeedSkills(%s) contains disallowed skill %q", tc.lang, skill)
+			for _, want := range tc.wantPlugins {
+				if !slices.Contains(manifest.Plugins, want) {
+					t.Errorf("readSeedManifest(%s) missing language plugin %q", tc.lang, want)
+				}
+			}
+			for _, disallowed := range tc.disallowedPlugins {
+				if slices.Contains(manifest.Plugins, disallowed) {
+					t.Errorf("readSeedManifest(%s) contains disallowed plugin %q", tc.lang, disallowed)
 				}
 			}
 		}
@@ -603,7 +668,7 @@ func TestInitializerStopsAtTheFailedStepWithRecoveryText(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl":              {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base":              {Data: []byte(".DS_Store\n")},
 		"templates/seed/skills.json.tmpl":              {Data: []byte("{\"skills\":[\"mise\"]}\n")},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go":        {Data: []byte("package main\n")},
@@ -641,7 +706,7 @@ func TestInitializerLetsLefthookOwnGitHooks(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl":              {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base":              {Data: []byte(".DS_Store\n")},
 		"templates/seed/skills.json.tmpl":              {Data: []byte("{\"skills\":[\"mise\"]}\n")},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go":        {Data: []byte("package main\n")},
@@ -687,7 +752,7 @@ func TestInitializerSecuresBeadsDirPermissions(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl":              {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base":              {Data: []byte(".DS_Store\n")},
 		"templates/seed/skills.json.tmpl":              {Data: []byte("{\"skills\":[\"mise\"]}\n")},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/golden/go-cli-cobra/main.go":        {Data: []byte("package main\n")},
@@ -819,9 +884,9 @@ func TestInitializerRunsNpmInstallForTypescriptProjects(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl": {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base": {Data: []byte(".DS_Store\n")},
 		"templates/seed/skills.json.tmpl": {
-			Data: []byte("{\"skills\":[\"mise\"]}\n"),
+			Data: []byte("{\"skills\":[\"mise\"],\"plugins\":[\"peters-bdd-orchestrator\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Node.gitignore":           {Data: []byte("node_modules/\n")},
 		"templates/golden/vite-ts/package.json.tmpl":   {Data: []byte("{\"name\": \"{{.NpmPackage}}\"}\n")},
@@ -879,9 +944,9 @@ func TestInitializerRunsWebNpmInstallForFullstackProjects(t *testing.T) {
 		"templates/common/AGENTS.md.tmpl": {Data: []byte("Project {{.ProjectName}}\n")},
 		"templates/common/gitignore.base": {Data: []byte(".DS_Store\n")},
 		"templates/seed/skills.json.tmpl": {
-			Data: []byte("{\"skills\":[\"mise\"]}\n"),
+			Data: []byte("{\"skills\":[\"mise\"],\"plugins\":[\"peters-bdd-orchestrator\"]}\n"),
 		},
-		"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+		"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 		"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 		"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 		"templates/gitignore/Node.gitignore":           {Data: []byte("node_modules/\n")},
@@ -960,7 +1025,7 @@ func TestCleanupEmptyToolDirs(t *testing.T) {
 			"templates/common/AGENTS.md.tmpl":              {Data: []byte("Project {{.ProjectName}}\n")},
 			"templates/common/gitignore.base":              {Data: []byte(".DS_Store\n")},
 			"templates/seed/skills.json.tmpl":              {Data: []byte("{\"skills\":[\"mise\"]}\n")},
-			"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+			"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 			"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 			"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 			"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -1020,7 +1085,7 @@ func TestCleanupEmptyToolDirs(t *testing.T) {
 			"templates/common/AGENTS.md.tmpl":              {Data: []byte("Project {{.ProjectName}}\n")},
 			"templates/common/gitignore.base":              {Data: []byte(".DS_Store\n")},
 			"templates/seed/skills.json.tmpl":              {Data: []byte("{\"skills\":[\"mise\"]}\n")},
-			"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+			"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 			"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 			"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 			"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -1073,7 +1138,7 @@ func TestInitializeFitnessFunctions(t *testing.T) {
 			"templates/seed/skills.json.tmpl": {
 				Data: []byte("{\"skills\":[\"golang-cli\",\"mise\"]}\n"),
 			},
-			"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+			"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 			"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 			"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 			"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -1196,7 +1261,7 @@ func TestInitializerRecordsAgentAddonInManifest(t *testing.T) {
 				"templates/common/AGENTS.md.tmpl":              {Data: []byte("Project {{.ProjectName}}\n")},
 				"templates/common/gitignore.base":              {Data: []byte(".DS_Store\n")},
 				"templates/seed/skills.json.tmpl":              {Data: []byte("{\"skills\":[\"golang-cli\"]}\n")},
-				"templates/common/claude/hooks/secret-scan.sh": {Data: []byte("#!/usr/bin/env bash\n")},
+				"templates/common/forge/hooks/secret-scan.sh":  {Data: []byte("#!/usr/bin/env bash\n")},
 				"templates/common/codex/hooks.json":            {Data: []byte("{\"hooks\":{}}\n")},
 				"templates/gitignore/Go.gitignore":             {Data: []byte("bin/\n")},
 				"templates/golden/go-cli-cobra/main.go.tmpl":   {Data: []byte("package main\n")},
@@ -1240,5 +1305,106 @@ func TestInitializerRecordsAgentAddonInManifest(t *testing.T) {
 				t.Fatalf("manifest missing %s:\n%s", tc.wantField, raw)
 			}
 		})
+	}
+}
+
+func TestInitialCommitTracksForgeHooksAndIgnoresAgentDotDirs(t *testing.T) {
+	t.Parallel()
+
+	tempDir := t.TempDir()
+	vars, err := project.ResolveVariables(project.Input{
+		ProjectName: "Verify SvelteKit",
+		Language:    "typescript",
+		ProjectType: "frontend",
+		Stack:       "sveltekit",
+		APIBaseURL:  "http://localhost:8080",
+		AuthorName:  "CI Bot",
+		AuthorEmail: "ci@example.com",
+		Remote:      project.RemoteNone,
+	})
+	if err != nil {
+		t.Fatalf("ResolveVariables() error = %v", err)
+	}
+
+	runner := delegate.ExecRunner{}
+	ctx := context.Background()
+	if err := runner.Run(ctx, tempDir, "git init", "git", "init", "-b", "main"); err != nil {
+		t.Fatalf("git init error = %v", err)
+	}
+	if err := runner.Run(ctx, tempDir, "git identity name", "git", "config", "user.name", vars.AuthorName); err != nil {
+		t.Fatalf("git config user.name error = %v", err)
+	}
+	if err := runner.Run(ctx, tempDir, "git identity email", "git", "config", "user.email", vars.AuthorEmail); err != nil {
+		t.Fatalf("git config user.email error = %v", err)
+	}
+
+	writer := scaffold.Writer{Assets: forge.Assets()}
+	if err := writer.Write(tempDir, vars); err != nil {
+		t.Fatalf("Writer.Write() error = %v", err)
+	}
+	if err := upgrade.Stamp(tempDir, upgrade.Manifest{
+		Language: vars.Language,
+		Stack:    vars.Stack,
+	}); err != nil {
+		t.Fatalf("upgrade.Stamp() error = %v", err)
+	}
+
+	// Simulate runtime agent skills and macOS Finder clutter generated before commit.
+	untrackedFixtures := []string{
+		".agents/skills/plannotator-compound/scripts/extract_exit_plan_mode_outcomes.py",
+		".claude/skills/plannotator-compound/scripts/extract_exit_plan_mode_outcomes.py",
+		".cursor/rules/example.mdc",
+		".DS_Store",
+		"src/.DS_Store",
+	}
+	for _, rel := range untrackedFixtures {
+		full := filepath.Join(tempDir, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatalf("MkdirAll(%s) error = %v", rel, err)
+		}
+		if err := os.WriteFile(full, []byte("fixture\n"), 0o644); err != nil {
+			t.Fatalf("WriteFile(%s) error = %v", rel, err)
+		}
+	}
+
+	if err := remote.Publish(ctx, runner, tempDir, remote.PublishOptions{
+		RepoName: vars.RepoSlug,
+		Remote:   project.RemoteNone,
+	}); err != nil {
+		t.Fatalf("remote.Publish() error = %v", err)
+	}
+
+	out, err := exec.Command("git", "-C", tempDir, "ls-files").CombinedOutput()
+	if err != nil {
+		t.Fatalf("git ls-files error = %v\n%s", err, out)
+	}
+	tracked := strings.Fields(string(out))
+
+	for _, mustTrack := range []string{
+		".forge/hooks/secret-scan.sh",
+		".forge/manifest.json",
+		".gitignore",
+	} {
+		if !slices.Contains(tracked, mustTrack) {
+			t.Errorf("expected %q to be tracked in initial commit, got:\n%s", mustTrack, out)
+		}
+	}
+
+	hasSrc := false
+	for _, file := range tracked {
+		if strings.HasPrefix(file, "src/") {
+			hasSrc = true
+		}
+		for _, forbiddenPrefix := range []string{".agents/", ".claude/", ".codex/", ".cursor/", ".opencode/"} {
+			if strings.HasPrefix(file, forbiddenPrefix) {
+				t.Errorf("tracked file %q must be gitignored (prefix %q)", file, forbiddenPrefix)
+			}
+		}
+		if file == "opencode.jsonc" || filepath.Base(file) == ".DS_Store" {
+			t.Errorf("tracked file %q must not be committed", file)
+		}
+	}
+	if !hasSrc {
+		t.Errorf("expected at least one tracked file under src/, got:\n%s", out)
 	}
 }

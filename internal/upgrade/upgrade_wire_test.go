@@ -12,7 +12,7 @@ import (
 )
 
 // wireAssets carries realistic co-owned hook config so reconciliation
-// behavior is observable, plus a parameterized opencode template.
+// behavior is observable.
 func wireAssets() fstest.MapFS {
 	settings := `{
   "enabledPlugins": {},
@@ -39,10 +39,9 @@ func wireAssets() fstest.MapFS {
 `
 	return fstest.MapFS{
 		"templates/common/claude/hooks/guard":              &fstest.MapFile{Data: []byte("#!/usr/bin/env bash\n# guard v2\n")},
-		"templates/common/claude/hooks/secret-scan.sh":     &fstest.MapFile{Data: []byte("#!/usr/bin/env bash\n# secret-scan v2\n")},
+		"templates/common/forge/hooks/secret-scan.sh":      &fstest.MapFile{Data: []byte("#!/usr/bin/env bash\n# secret-scan v2\n")},
 		"templates/common/claude/settings.json":            &fstest.MapFile{Data: []byte(settings)},
 		"templates/common/codex/hooks.json":                &fstest.MapFile{Data: []byte(settings)},
-		"templates/common/opencode.jsonc.tmpl":             &fstest.MapFile{Data: []byte("{\n{{- if eq .Language \"go\" }}\n  \"lsp\": {\"gopls\": {}}\n{{- end }}\n}\n")},
 		"templates/common/opencode/plugins/forge-hooks.js": &fstest.MapFile{Data: []byte(`export const ForgeHooks = async () => {};` + "\n")},
 		"templates/common/mise/conf.d/otel.toml":           &fstest.MapFile{Data: []byte("[env]\nOTEL_EXPORTER_OTLP_ENDPOINT = \"http://localhost:4318\"\n")},
 		"templates/common/otel/compose.yaml":               &fstest.MapFile{Data: []byte("name: forge-otel\n")},
@@ -368,7 +367,7 @@ func TestRunRepairsBeadsDirPermissions(t *testing.T) {
 	}
 }
 
-func TestRunRendersOpencodeFromManifestOnlyWhenMissing(t *testing.T) {
+func TestRunNeverCreatesOpencodeJsoncEvenWithManifest(t *testing.T) {
 	t.Parallel()
 
 	dir := seedStaleRepo(t) // manifest carries language "go"
@@ -377,14 +376,7 @@ func TestRunRendersOpencodeFromManifestOnlyWhenMissing(t *testing.T) {
 		t.Fatalf("Run() error = %v", err)
 	}
 
-	data, err := os.ReadFile(filepath.Join(dir, "opencode.jsonc"))
-	if err != nil {
-		t.Fatalf("opencode.jsonc not rendered for repo with manifest params: %v", err)
-	}
-	if strings.Contains(string(data), "{{") {
-		t.Fatalf("rendered opencode.jsonc contains template syntax:\n%s", data)
-	}
-	if !strings.Contains(string(data), "gopls") {
-		t.Fatalf("rendered opencode.jsonc missing go-conditional content:\n%s", data)
+	if _, err := os.Stat(filepath.Join(dir, "opencode.jsonc")); !os.IsNotExist(err) {
+		t.Fatalf("opencode.jsonc created by upgrade (err=%v); upgrade must never create opencode.jsonc", err)
 	}
 }
