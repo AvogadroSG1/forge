@@ -231,14 +231,6 @@ dependencies:
   local_path: /Users/poconnor/peter_code/ai_support/plugins/marketplaces/mattpocock
   content_hash: sha256:d2f82d5eb9652636f1e34c2763a0a588524443c1b63fc07bc552f3568ea882e6
   declared_license: MIT
-  native_plugin:
-    name: mattpocock-skills
-    root: .agents/plugins/mattpocock-skills
-    fingerprint: sha256:d2f82d5eb9652636f1e34c2763a0a588524443c1b63fc07bc552f3568ea882e6
-    marketplace:
-      name: apm-p-dfea9f7f
-      path: ./.agents/plugins
-  native_declared: []
 - repo_url: _local/peters-bdd-orchestrator
   name: peters-bdd-orchestrator
   version: 0.1.0
@@ -311,10 +303,10 @@ dependencies:
   local_path: /Users/poconnor/peter_code/ai_support/skills/ai-workflow/plannotator-visual-explainer
   content_hash: sha256:0894b89a4f96c1e4f06bc99cd52c936b213f0f0d1405aced1d550954d2398993
 - repo_url: avogadrosg1/go-skills
+  materialization_repo_url: AvogadroSG1/go-skills
   name: go-skills
   host: github.com
-  resolved_commit: 26b727abaa774afc74834eb165d00121b154166e
-  resolved_ref: 26b727abaa774afc74834eb165d00121b154166e
+  resolved_commit: 3ff2aad82c6e3319528f9b15c978ae654515bc57
   version: 0.1.0
   package_type: hybrid
   deployed_files:
@@ -637,11 +629,11 @@ dependencies:
     .agents/skills/go-skills/core-language/golang-safety/references/slice-map-safety.md: sha256:7b95de3ef35c4ddc1c124584bf9c8c77d0de2ee9d26e99c9cd6fd1a72514cec8
     .agents/skills/go-skills/core-language/golang-structs-interfaces/guide.md: sha256:6884bfe8263e3c48bac33436abfabe17c426ec9d8fa1c708501f633c43ac3e18
     .agents/skills/go-skills/core-language/index.md: sha256:5aa61cc71d0db668d5c8fb518cd8854e6d18f5ee1054fd12e9e618553e3cee5e
-    .agents/skills/go-skills/docs/BLUEPRINT.md: sha256:0994b92ccecfc4095e9b21d263d10fb9b527e13097c30d8f97a748b75215c7cf
-    .agents/skills/go-skills/extensions/README.md: sha256:8102bc91c69039dbfc71fbd8afa32cb3d4b896d7f2c9cdf5c15c0e7831cc0d0f
+    .agents/skills/go-skills/docs/BLUEPRINT.md: sha256:d5b07e840b48e6f3f01ff73619ae998bfabbad31d0325c94fa343d219bb439bd
+    .agents/skills/go-skills/extensions/README.md: sha256:931370a595ee66f105ad6f032cb281c6d05e0949991263c524becd875c017e74
     .agents/skills/go-skills/extensions/go-skills.ts: sha256:0f6e57fb793ea36d6dc7149802affcf709f526b7d07c3e17b904fc40a0c67433
     .agents/skills/go-skills/golang.md: sha256:9e67a78572ae48b429fd54c0c1347648dd9c99f1a8b5e8132bd880d9e3214fbc
-    .agents/skills/go-skills/hooks/README.md: sha256:9aef6abc5b9b6a903b0137ef2d7ee723836229dac419fff760809783ac19e59b
+    .agents/skills/go-skills/hooks/README.md: sha256:ca3d3ae30146d388ba23bb55ff6a5d0b85433879abff3da92cc789cf310d7424
     .agents/skills/go-skills/hooks/examples/claude-settings.json: sha256:890380258f3d6c83280b1254334f73f44344b42ea0fef528a41619d7fc73b6f5
     .agents/skills/go-skills/hooks/examples/codex-hooks.json: sha256:ad676951a48204c115459694cc4e10d34708cf1dd7711afa13f694ceaf09bbea
     .agents/skills/go-skills/hooks/go_skills_hook.py: sha256:045ac0f3dabdce96412439f623ddeb4611f72d78f5f70e79400ff9e8793de918
@@ -762,11 +754,11 @@ dependencies:
     .agents/skills/go-skills/testing-quality/golang-testing/references/mocking.md: sha256:2bf17a2c7613d0dcb30765ccca415a6457466a6535477531e9c1086bf29d8445
     .agents/skills/go-skills/testing-quality/index.md: sha256:139f1f0295404e9ff9ac8800e86e39de6b54d19682a558d24e2249b4cd23a6b6
     .agents/skills/go-skills/tests/go-skills.extension.test.ts: sha256:e1d7d26d84f97ec97c4f14ae97cfa11f2bb8d4d81b90ad55bd9651ca17206f80
-    .codex/hooks/go-skills/README.md: sha256:9aef6abc5b9b6a903b0137ef2d7ee723836229dac419fff760809783ac19e59b
+    .codex/hooks/go-skills/README.md: sha256:ca3d3ae30146d388ba23bb55ff6a5d0b85433879abff3da92cc789cf310d7424
     .codex/hooks/go-skills/examples/claude-settings.json: sha256:890380258f3d6c83280b1254334f73f44344b42ea0fef528a41619d7fc73b6f5
     .codex/hooks/go-skills/examples/codex-hooks.json: sha256:ad676951a48204c115459694cc4e10d34708cf1dd7711afa13f694ceaf09bbea
     .codex/hooks/go-skills/go_skills_hook.py: sha256:045ac0f3dabdce96412439f623ddeb4611f72d78f5f70e79400ff9e8793de918
-  content_hash: sha256:05d2a63dcfccad2c2575007d6ceac7d6f3f1ef4e570d691436c88a8fa20c6467
+  content_hash: sha256:ce8e8c65379fbcdd433311c4f14d5b8f83869af85d794f402cf1883efece876d
   package_targets:
   - claude
   - codex
@@ -1014,6 +1006,1986 @@ deployments:
   - /Users/poconnor/peter_code/ai_support/skills/DevOps/github/git-pushing
   active_owner: /Users/poconnor/peter_code/ai_support/skills/DevOps/github/git-pushing
   content_hash: sha256:77a84c08391e689358f811025e393b980a92979d3774a57064caee6e9b2d7bd5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/.gitignore
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:14f3ced6094c3844514c5f70e3a7dded3a17d297c012db85c1ab236682481895
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/GLOSSARY.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:6c9f0233117b8701e55ddb918176037f3260aab05b4c912a244e13c1b17ec479
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:99ee3cccf110da6973e17b5b43c6519ee86c5fa135af42cf2723bc69f1b82d2d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2ba31c18506a99bba1a3aea7098bcb9c35eb848e89b32669fbd3dedf67e7e290
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-database/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:07eb26e8c000032a94e4c6df29e254709bde888a900b04c4fd8afc9f9e11b759
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-database/references/performance.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:092726ea42fa502cb18913c043642e5a1a23dbe618d7f35e73b52091f9e1b99f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-database/references/scanning.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f89c7f6f17a4a21f90e22dd4ff1f9c3bea3d6c6a42de0b4d11869cae206ca678
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-database/references/testing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:ca15a2ab0a58fd31a4d7cc12a55e9159a636ceb526ad15cad128c00c4e1ae4a1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-database/references/transactions.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f5a2ccec4d0f8a6f94529e178dfc711f96f7768ce32695060f9cb8084d733819
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-graphql/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:dff0d71707ca66abf73f2a939a9e1f3995c39c77258e23e0d65421d643542f4d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-graphql/references/gqlgen.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:c40ec34fe285ab84d3e9b9f1800d0263ae3effda7d13760b03caa1d6b6827453
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-graphql/references/graphql-go.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:0eebb3bf1eaaebd76f8d045a643787e7bc981a56d8eb1986bbf982024ce09a73
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-graphql/references/testing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:b0c0d22f3ec4c7beca4d9d0af9e4f542bba50cb3535aa271b39985f3ce3007b9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-grpc/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4975577cb7e8517183d9fc9783601216e0bd66b9de4908e257557d339f19340f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-grpc/references/protoc-reference.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:c7178c239dbf04b099069acdcc178e6eaa8619a6bdefd0a93512f073da9c9709
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-grpc/references/testing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:733002ea62741657d426a0956e7c50fd01b7f7f54186309273b4258bdebd0457
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:56c7832827b3c3a9de053024fc7f00fbb6c562f44119ba28eeb3b99b469aa3de
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/architecture.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2f7f5615683e28a1e54e4953d2f1725b63853b2e5b97ed76281409c4b2d50a81
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/checklist.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4c73996ad4c4e70756f1319c261e01d10977d26c0050ebbee6e19ca513ed1fdb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/cookies.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:69077417c0945a8bfc6f079ea03ff8390abc5e52324a1047c896df3982f7b03d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/cryptography.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4fc95098c129a79be6569169abe736ebd4e01ec74040713ff713f824f6da69e4
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/filesystem.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:78bfedb0b0ba94aa4db1bd1c9b1fbbef4250edef323d8c0c3c82a6f95908c84b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/injection.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:6bd9bddea0d2e6ab3da60f350e50d2a1790236fc996e4b91f97e58aea60b3bb0
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/logging.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:109c5dbc89e8b4ac1ada5ffc9e49727b36a178a8d748ad71ea8a9f7e43471889
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/memory-safety.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e17b801ef4af4afa527a422aedb46a9302c61ea2c4101737b50f0f7938aecdca
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/network.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:fa975ccc68cc55c4c22e4925b49de834040ab6f6020f345dc52734ca293ef19c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/secrets.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:5496cc9ce3d9e7694d30eef275c46bd5aead91ee0b5922a2640aaf5933bba2d0
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/third-party.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e10e3357fdf6e27b78692ebf8620158d89378ac16081b81dff1a77beb2b07b99
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-security/references/threat-modeling.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e88514d6736b5899320f590c3cc918b9d6c82dd52c9c56a1a88e93618d19003d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-swagger/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:b64dbfe153f360cb119eb581d13660a540b58cf297647653a2e7b6f7afec0566
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/golang-swagger/references/swag-cli.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3f54711e095f1f93a6a74faca752295d30dc63b68024cc825cfb5b0348af25a2
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apis-data-security/index.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f94aa3a1cae8f5f2beb53e77b4c450be397f726b71ce764b325828558de52e58
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:eae4e5d49fc46bc8bf50bb4523a8e5769bbb14188feec34c3dbd26bc6b0b7063
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/args.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:aee3f7ace735f8f6b4ffd8d14ced10c70415d4aa84b5b5b916aac98140d42ae7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/cli_test.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3a7f5fcd6c2d594a622560a85603736d2f148cdfa97ebf0dfe3e1e74bac2ddca
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/completion.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9a1d069b4563767f104bb4a21cf43999da2e86d3fd056d4db9c3b1c7980a396c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/config.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e39b45583c5961092c681fa94b8df82ab9d17052cacff467d6a8a31fa8747851
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/exit_codes.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:06a0de5db137b30d42b5e8d6384613235030dc01d8132fc37dbfd6542bf76b7a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/flags.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9c2f0a269677f077c3736a3dfd682057af40671b81910f698e75468c0ebc792d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/main.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2c1bb2d71bf06b4eb8f35efa6031addbd0bc2df3802dfa4fcfc69f9cdc2d54f0
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/output.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:791a3ecc09c4bf78b6c0305ad53c25d4e8021945092b073bee13abf72ce226a7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/root.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:36e743826bfa30f1ca0fc29312ca60130f72685fbfbeda05686e6621f1803e75
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/serve.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:7a17c4b76304f5f40d7f1d76ec8e227bb51ace44cf3afaf4b1e2d8342e9412b0
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/signal.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:46f839ccc8eb7547ae7971bbe792c5b7f6f5a42c935db998ba6c55e8d5deadfc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/version.go
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:8c8c09e9f16df57dcafd46968e48174d2eb344a20ecfbfadd090d5bbb73aefd8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-cli/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4f4a7f4e3fe59d5ff93a7273924307d8d41dd3f0f02318c37eb73326a1a17ffb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:c17c0795ca09943f1844301d716372522f030d7b9887e4814d2ac3d535ccdd25
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/commands-and-args.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:30ff6d61b9ba030799a6dc089a2f1404675e10115f6eb2626c5599875f30025b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/completions.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3f6122cd6ee9c1527ceac0ce42f427e9af0f4de39b840923dd5cd16cb064ae07
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/flags.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:534591a78c261aaff97687b232faaec969508b0f62eefdea50d25d649183d435
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/generators.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:069cc180ffc620cbf3e61810c2a222cc964a09d39f5db421a4991e2085f2c7f5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/testing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:d7107f8efbf76f244717f155e2e182fe0c076c61d48ffff6fddde9a15834ce5e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:74feea2b7e570b63abb20236390709d25b35a6f7db6fa2b19a8a11359c988209
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/binding-and-env.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:be2220b47b266f02e660737d6e6d98da8fe4aa230f2fc4562143ec16d6d8ecd1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/sources-and-formats.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:049ad6645c2fecf5a73162d7b83f7b4cfafe30e7ad336ee0615725df26481472
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/testing-and-isolation.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:293a25b5fdc576e0ddcae8089644aa373268fb2c649ae46849bcff36ff3f4b80
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/unmarshal.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f31f2a4b35217b10f772260b415367ef77b2cad1a72bb5d56711d24773aa485d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/watch-and-reload.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:d5f0ca6f4bc45fdfbb57ace3f11832da9e0f64ce182cc1020bc305c889090477
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/cli-config/index.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3f195265c5d717028843dff47298395b1846f1d4a1effdc79dfd577130cb405d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-concurrency/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:59da1264fa55fd6930f0e8e59454c951a3753b53c8797a9779e5530f57cfde89
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-concurrency/references/channels-and-select.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:550b430aaed72c0585bf823117301c22ec8ead0d0213c53dd7d1731408b9ae9a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-concurrency/references/pipelines.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3686432e413636cbb77a91b21a45857d1a570753c8626abf82ac044dff18a1db
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-concurrency/references/sync-primitives.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:8a197a816865a1e97eac9ad0f937462e688c844b9335612488d1b56ef4267c2f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-context/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:63c9d2adc5f9c5153720e4628791becfc6425a3fc7cd2ff750bd94fec3875968
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-context/references/cancellation.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:d0069427b3d4fc6ec4a90c4af6d49b293227852829a415220c61cae43330a43e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-context/references/http-services.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2666634a2c5db4fa4559c8bd9b5dd260a6d6884e7f41eda397a4c0d2578f0175
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-context/references/values-tracing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:7ef49277791408380d3b8ad285a81fe7814f5d727c3950abae2958e6dd9058af
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-data-structures/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:65839e8064ffcf1e266ce97065121c6347bbf6114343fe376e47a5e7a696edaf
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-data-structures/references/containers.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2e186f6f21aed6a09f63981f24998732df3a9d1364199a05a9d345e7f84a6dc1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-data-structures/references/generics.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:cffd174ede7ac73c1bece7f7a581ec6b818deb03e6bf37a3cd26fdc12fb1500a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-data-structures/references/map-internals.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:6567451061aaba0fa871ae40a4b10a3e9788113b9b7aed6a4f2deeb63f87b0d7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-data-structures/references/pointers.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:0f08f6db059cac32be0e3c57010cef7c446548347f82713463d5e01eb685cefa
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-data-structures/references/slice-internals.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f01914bc8e5e61a071efcc0000dfe4de3b247c12700361f4c3fdb1e871898846
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-dependency-injection/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:6794fc6ca8bd41dddd7d0cd4fd43e3fc189141b7ffc07b4684e1a935ae0818ec
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-dependency-injection/references/google-wire.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:009c413c3de5b463b47d2035a4384abe24eccf9c66db934ec7572fbdb2de8068
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-dependency-injection/references/manual-di.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:c8a7fc68f2ef7709ab69bc4b58e5270ca9675f7d77d4d71234a9ab3a1bcbf623
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-dependency-injection/references/samber-do.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e5875bc38cf225ad9e7a060b9a0ebb936ff0c0e7b70b66d183b5e094b7e5d421
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-dependency-injection/references/uber-dig-fx.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:be18d8637bcec86a8d13ed1022ff52752e5bd05538f7511e3b3cb145cb66c4f1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-design-patterns/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:8c4317d4b294a30311233a11472204f6af3c4a754f39e6389b16d43c4e5dac06
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/architecture.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:d0c45b72ad942072c5ca28d47e5ee093ba39ea612baea0e4080182d567cf7dac
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/clean-architecture.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e0d5c977a6afb25f00cc5be72b426dea74c61d350e61f2d8973bf222486f2533
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/data-handling.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:72d78bf015637c7da90c3e298c1df89b20149421006d3dfd03e5f910212c9ce5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/ddd.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:623802ba5be6b2bb45ec21481aca7a2c66dd1859a6ed196544f72eed52bf57ec
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/hexagonal-architecture.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:7e9225bfdc07bf4ec3546d6d15c5f524ce1364acd3c3ab2f25c0cb44f8399351
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/resource-management.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:d29dbd655aee4530386d00cf246c3dbbd6cbdce1511400889b256dc69f604df9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-error-handling/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:fb015aa9083265adb988587c2c3a3b166ea51f7fb7d23fd71fb11736f8b4439c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-error-handling/references/error-creation.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:8a0ae8c77dfe247985113d26714f008b54d30a004ea22d90abd6111dcb7ae228
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-error-handling/references/error-handling.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:0742cd369877b0864e7cb70812382ef39aebfe3367b1f89a1fc65d15a3a84b99
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-error-handling/references/error-wrapping.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:546a8a969021a0573d350727a143117d7baac945d93523eebb0c391862b5b18b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-safety/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:111468e6640797c1f5ce2016ef84c5acdac64f48d1ef6f9dfd0572d8421a6121
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-safety/references/nil-safety.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e1e1cfda1d9307c5de15f05c4adf8c132c6a345b8e29443b0b6aaa6a5806bc9e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-safety/references/slice-map-safety.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:7b95de3ef35c4ddc1c124584bf9c8c77d0de2ee9d26e99c9cd6fd1a72514cec8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/golang-structs-interfaces/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:6884bfe8263e3c48bac33436abfabe17c426ec9d8fa1c708501f633c43ac3e18
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/core-language/index.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:5aa61cc71d0db668d5c8fb518cd8854e6d18f5ee1054fd12e9e618553e3cee5e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/docs/BLUEPRINT.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:d5b07e840b48e6f3f01ff73619ae998bfabbad31d0325c94fa343d219bb439bd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/extensions/README.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:931370a595ee66f105ad6f032cb281c6d05e0949991263c524becd875c017e74
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/extensions/go-skills.ts
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:0f6e57fb793ea36d6dc7149802affcf709f526b7d07c3e17b904fc40a0c67433
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/golang.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9e67a78572ae48b429fd54c0c1347648dd9c99f1a8b5e8132bd880d9e3214fbc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/hooks/README.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:ca3d3ae30146d388ba23bb55ff6a5d0b85433879abff3da92cc789cf310d7424
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/hooks/examples/claude-settings.json
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:890380258f3d6c83280b1254334f73f44344b42ea0fef528a41619d7fc73b6f5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/hooks/examples/codex-hooks.json
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:ad676951a48204c115459694cc4e10d34708cf1dd7711afa13f694ceaf09bbea
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/hooks/go_skills_hook.py
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:045ac0f3dabdce96412439f623ddeb4611f72d78f5f70e79400ff9e8793de918
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/hooks/hooks.json
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3bdd9995732a810bb674e7864a395d521e628f9db524701a4c7361a9c9ad1a0a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/index.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:1839bdef58ca3c75eee01b6e06f0b12c20c8ad24be2d93587bc4d9c4f9814311
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/package.json
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f1fbd4596b9a3f9cfe5be2954710865900b45f3a1db3bf0702f7f5e52dbd57bb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:727b62b9825bf0a3759b9faae7d6fa6e1f8984f10575f04f7075695fb4b6ef7f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/benchstat.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:0145a98c5a9be29078d3281e9ebcd670b6f402abbf4bf29facc995f2569342d9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/ci-regression.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3fec5ce7c0f3c4f17b3102702bae64534794343eef7bcb4577031b012e955a54
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/compiler-analysis.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2cb7bde63cb35971188b26346c8b4a0031b14d6b213c06f8caef38bf238938ad
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/investigation-session.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:1a5af7bbfac13b3b4f18bcf74c712bbad25e399671a0292218cc50f3062aba6a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/pprof.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:ee7bf555f7a7e881cbd9906dc90be8d4939eb8e898130fb9e0624677dd2c2460
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/prometheus-go-metrics.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:b6fc8e311ae06c2293368a7b0bfc2778c81f3f4c8434c238e857ac7b2ce8bf7d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/tools.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:298f64bff8307ce18cdd09e593496abb5b0a2fc9c13a0a6bbc7f6c50f0d34346
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/trace.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:eba57b222354e1c27d81c6119aacae6254cecf7c58e70e12a698872c7d5996e4
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-observability/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:df084e8a39c80bbdcedd1bfaca805fa3c57f7723b42b03aa70ba3c9de5c29555
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/alerting.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:607142b5b7339dc10a7f1f6b953ac2589321aa357d4ab9430faf034714b5af76
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/dashboards.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:fac3c553d5b824db3c9a1f569a514248d556cffeebe22a61609090808eaa79f1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/logging.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:63a4335222e1f5ca87da1a25cda529bdd1d6020ad3f072efdd597c7f7324e23c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/metrics.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:a9cd6043b9eff33a1d3cf09aa6390d23edeab142ce056307288be1a03d141461
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/profiling.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:504168306a32ecba5aafd8299ec521f6a909bda2dc1fb8778a5f37b652de9bb4
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/rum.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:8a34c933be0d13e62444c69d8c9e0305c9fb4b08ec52e2a30b65c679cd43186f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/tracing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:fff9a299844a2afb575a0eda3dd84a3cba7561b0fa72c1255f2c322b25d8958b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-performance/assets/prometheus-alerts.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:778e10629d29d25acceac196bbf58a88a6939ff6b5366752da9327a4aaa78637
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-performance/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:5bbfb55a5f07addbc734bb259509cd7fefd3ea4d4f9052b9f49263e12b30f9f8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/caching.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9cc32c005ff5972e6c3a68c81d17e506f610f2a50fadb3fc6d0f4bad037f6926
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/cpu.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:710992aa072e3ebc795ba5ebf4ff9dc909549de284bf69904e092c502f3d3c9e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/io-networking.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:94d72980dc1c2200960511b2ab7c9c7bc7113017ff1bfba6903d0c75f770e915
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/memory.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:29af5a19e02b620906685fc57523868a6c80e353ef630efb91d06839d6e79485
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/observability.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:8a2649ca132da1101535484659f4a81a90c9bae28e8725a7ef1c451929263c9d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/runtime.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f22dae6fb502b9e2204e51452b8eb73f0a020b02ce4b724c8fdb89007d3fc274
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:d76aa335d863a5ba73e194487c512e70b2228f21e4b607b25bea5881e45b8168
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/code-review-flags.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:577b683e055c3880fa7233e24f19cddbd4aa65731be72d50211d873e202bfc43
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/common-go-bugs.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:66cd0e2decedd7b8d6e207660989fecf753a8fdab364283c5f63d27bc84ff440
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/compilation.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:b6ecaf7c6f4e2f4635e3c90d02d2cd55fe150c9826f77061a70a03e39ea669ec
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/concurrency-debug.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:b10e2cfcfa8b1ebbc37bb72cf117bf525072ec2ba8b349f3b54dac1527a8839e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/diagnostic-tools.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:991305fd3b05bc9d4f183bab0ce4d819e9de847b1f31e8ce338cb3c1afd3ae27
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/methodology.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:a1c0e03dd1e60491b5c27d7939a6373a3d5c250cb9c3fd442543f7f9ffd2c609
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/performance-debug.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:c26e03f1985b156876f31bad0f7541da13d6968b622a24c26bb7565b30305e62
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/pprof.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:df9ea1c225ae6835fd821adad50f6010650e9357badbb3578d4ebaa3beb09659
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/production-debug.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9ad5279e47755de50a17d4a5420955a621e49e535c211863fb4746a08079f36f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/testing-debug.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:6e499a4f8a96eddb9314ec396e1cb8bf98457085845acb6ab327c49e39f9d34a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/performance-debugging/index.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9d661c5681300e4d1c251243dc545f94b57fb4a9b221f7033c7107ce90e867d6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/scripts/usage_report.py
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:987b016fa1d26043f709bec1d57609a43f2fbbfe6fab0756d9c31e813d4979a6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/scripts/validate_bundle.py
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:5f2c806d98f5d8401c057d975d33602243ebb9c6d574b4e204425f1c8f12ef58
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-code-style/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4ff3f147dc52c11bf620f52da0a0ac8ae5a5ed187fd67516aad9a380945bedfe
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-code-style/references/details.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:ee8989a5655fea3f21d68bda978250ab992c9e7be8a320a5b5f73ef347f43d03
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/assets/templates/CHANGELOG.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:1b71c5ec952e6ad9df54301023e9b8e32c84518d5a12205bdd4fc66548a3310c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/assets/templates/CONTRIBUTING.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9f48475bf8e7456260ad386470577f5fba9466df0cdc888bedfb55d6e1188dd5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/assets/templates/README.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4055e43b9c0fdacf84a8fddd503968cc0d49e7555a642979ae81292fb65a47f1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/assets/templates/llms.txt
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:05e60afffcaff165cb416506f6b45f80143ab5453ab33a55499ab56d279b97d9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:01b308231beb15f2a538c1ca732c39c3c0b34acc4ccc2f23de6a58691be10ad3
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/references/application.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:780d307b17c80df2fd6da12d75ff9172284819f9a599fe9cee6656ace21920c7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/references/code-comments.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:0d26a55b625b3fc1c1698ead282c725729385ea66ad63d632bed947830ff8a79
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/references/library.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:404ed2ff41f544047f2e3b21e45b5a8895b283663492980bd3c6a5c26658aaf6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-documentation/references/project-docs.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e3c0ed6ff4eacc41fb4e0f11b3e9916e7759428e700b34546de66f2bad9811a1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-naming/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:138c77b28f3e42d5d9554cf2b9e168cdb63313dd4a08e804409195f04863cf2c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-naming/references/functions-methods.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:af0d08af3cda6df1c84e48660f21d1f5a42b5b776335493c0c04c8869c2c5931
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-naming/references/identifiers.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:7a79b7db17805ad0b90ecada0ee5c0b5ccd75b3e0ff8146559a8c7ddde2fe9bf
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-naming/references/packages-files.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e507bd5a1b2fd690638de969084c14a9cbd7ca1038e1e51a297120672b27f8c1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-naming/references/testing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:be7066959d1eb1da03b38ea93a2e7d6d69d3ed82b0bb5d0600a9e4065a819471
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-naming/references/types-errors.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:826a7f1b81c25e0deecac8910340c3a72255c11bb81896b8f87be307f263b700
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-project-layout/assets/.gitignore
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e4c2672f86a9d58a16813d8e81db033ed7d29c9b89493c4f6b9b137f686cb78a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-project-layout/assets/Makefile
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:27d41a1b5f8b7ff5451f5dfca7e934185df5754f834d86d8b5dec7ce08e0f9ea
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-project-layout/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:431c9fadbb3a1abd25ea8bc75407ff6eeb73100b9cc16cf433d5e86c4b6a0109
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-project-layout/references/config.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:72770b6ebabf397cdb8bdbd6eb1f2f42b18f9980d986ada8954cb4f0f1596210
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-project-layout/references/directory-layouts.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3a55eea08c09eac90e1a354b207dc804cb192a2604ec4bfc32a309567e22b61a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-project-layout/references/testing-layout.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f56dc749876380f31a0d639131bdd52755afa462835e9cabdd9b99855a32c8a4
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-project-layout/references/workspaces.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:6101bf66e90601043070c1770c31b3141f777a96bef6fb9b1a73f2beb80b6e64
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-refactoring/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:235921a40d4384b37bddbb31b73aa4163bc998ab7ea1748df2123779164ad770
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/catalog.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:755eaf950123318b9d23fe5f195b998fdfbf1eee3375baaebb82c64e1e48c0f4
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/go-tooling.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9818b037f82cdc35353384ec04f625a5d1d3e45b128debea8f4f7b84deeab36e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/safety-net.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:c57ce2b610801775e4f18ce82275a11f96401b2c84e67bac80fc60f3da32d2e7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/structural.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2f1b6fe4e33197739e43865adfd795b4dd721b2b886f5b35993d71cf7f4c1ce1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/workflow.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:ba503bb4b25fdb34f594584b37353cf02f3d627954a40f14475e33e3daf08894
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/style-structure/index.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:c35e313e70470f4e33e59062b721b724d590ecf7fddc4260c769f5e70ac0a25e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/claude-code-review.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:d25083a69e8c1b1e63082257a70f9298ef1c6caca3ea9bd8b7cbafcea7e7b94d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/codecov.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:6fd9fcc281e3c5e78636e8722c5ce6dfa235bc86319a645629f79d0557235365
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/codeql-config.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e656a4bfd48df5172a6bbc627ccc9cc9afee27317c37444c19cd24b0a37c0cf7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/copilot-review-instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:7e93c8518a2a6b11c19c8bc9939988a18c895a63c80044907b7a322b7afd9c3c
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/dependabot-auto-merge.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:bf51d1604c483aa4fe68be861570203b77cacc06b08ec6f1b448b1641ee87d76
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/dependabot.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e0e1bc6589c17fa8bac435fb7c8087dabf36da82fd4ce6c7fbd0017353237c3e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/docker.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:96e9b83fdde1f01ed0ac63d602395fd57aa2918b340f66d741d3d5785ef60db1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/goreleaser-cli.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:71443d4d6baca1aa79601ef18faa48a6557caf889036556633d4518a1e141e50
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/goreleaser-lib.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:55962e46bab389746bebc001b08ba242766fa0a79c36aa925561aa8899a76cd8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/goreleaser-monorepo.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:3726554731cd2baa084aea59b177637cc8c981f8fcc75040e53b87fc86978162
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/integration.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:66d55a41c058e816d851d4dc2099b8e3d299d95b85897abb912f0652c86b01b8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/lint.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:f97f43de7ea822d7906d1d360f321826933ec288cb6369d95be19fcad14a0dfc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/release.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:a99ceea9da5f6de14fb97f89c3edddbd6e5167015528554d129261db4f61c05e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/renovate.json
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:56eebfd3354023f302c10758023b1604f50da79ad035124dfd416ac5ed32ebcd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/security.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:fe3de422399a07791960e058974c76d2ce27d5e0a347ae0a24be5cf1eebec987
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/test.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4270bed0d6cf7d307e017addf74358c607497fc025f9722115b50f9d05f1e640
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:834cd54bb1c8817f3720d5b2a004c9ce88a937454511242b28ea88a1f300c6e9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/references/repo-security.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:925b28aa8119f497c0a08cb7547d7d9bdcf4cc0831a0fb43ee08a628ae28b8bc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:01dc18274336d792dbf0483bc8d09a9cb26d376476862bdd6813ece53d3cf03a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/auditing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2d19a29bb976cf1227f29a87a79d3529eff200f32a91b282eeb6e165bdded6e3
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/automated-updates.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:a055f656d472fe90cabad4be54ca2c4fff474cc705de2ada0f42d8199e37e6c5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/conflicts.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:a3f9bc0f606b9395f3f4675bf6085b85a9a53efd3fc5fbd108e4954412654121
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/versioning.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2c24099d6a648a93c8801521d698727bafd566fc4fea31b349f8398ee0f96860
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/visualization.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:b23c9cff41abf43887224ab391b2f4e43a5f2e0f967246ebc480e0491190d3bd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/workspaces.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4c41d03fd1147e1faf32862ad624a4fbadde75444b00fda1470319d21853d7b9
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-gopls/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:a079d8c7c436a2d84cace717f7621c9fc24fc9d5d06251c3c934834ffeccbcb6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/cli.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:9f4d5c832a83d61ae04403fcd521b548db29481c37b3fb4aadf23f6bc924de07
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/features.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:ce9889231527c28a4daf036b5ce3289392b336c0e55f39ab184d4c18faeec359
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/matrix.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:cfa641a7389136377f7841ca471f887e85348597de87b05ecb96e4a4ffdda87f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/mcp.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:b681d1845d3dcc310e5cc21f76287f25cb38c5fac81dbb09c4cf96cbfb842ee1
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/settings.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:10265334147715e633035f034f93302303bd02ff883285379e616528f92e697f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-lint/assets/.golangci.yml
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:ad4284596f57d66bcdbc92687011a4dce1699cc684283eb172cd3dd91047646e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-lint/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:8d1be1c1b5bfde1bedd1aa0c0fb80dfad1e7c004c060269f61b2e407b174fe82
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-lint/references/linter-reference.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4cb71293e151f68179b88d7707de71fe1a1a489e3ad107d861b46118e62ec869
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-lint/references/nolint-directives.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:be12adeb536e134398243b8cee0433eb27fefabae3f13092b826198c5e461067
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-pkg-go-dev/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e80fa971da4aa49703a3fe247a038dabfe8e210af9b2cb66fd6f055124269165
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-pkg-go-dev/references/sample-output.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:bd8f7b56232a93723b5aee4096943ff7aecd9db5be1e4e1bbed0c6988a29bd71
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-testing/guide.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:4563684796e3220abba9d98dc8b88c2848d699755492602b80d45b53a85bb518
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-testing/references/helpers.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:8c71d253a246e66b8249022c96d7e8892f5bfc2156b02a36673c321db2c843f4
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-testing/references/http-testing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:39381274d7887651b86bde513085835f52860aa0832eb6f945f79c008f240e0f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-testing/references/integration-testing.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e5e7698f43d5d87ef58ae542fab4aad6958fcc23bd2d856d04984d8c862b4313
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/golang-testing/references/mocking.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:2bf17a2c7613d0dcb30765ccca415a6457466a6535477531e9c1086bf29d8445
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/testing-quality/index.md
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:139f1f0295404e9ff9ac8800e86e39de6b54d19682a558d24e2249b4cd23a6b6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/go-skills/tests/go-skills.extension.test.ts
+  runtime: null
+  scope: project
+  owners:
+  - avogadrosg1/go-skills
+  active_owner: avogadrosg1/go-skills
+  content_hash: sha256:e1d7d26d84f97ec97c4f14ae97cfa11f2bb8d4d81b90ad55bd9651ca17206f80
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/grill-me
@@ -1943,1986 +3915,6 @@ deployments:
   content_hash: sha256:eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b
 - kind: project-relative
   target: codex
-  value: .agents/skills/go-skills
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: null
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/.gitignore
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:14f3ced6094c3844514c5f70e3a7dded3a17d297c012db85c1ab236682481895
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/GLOSSARY.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:6c9f0233117b8701e55ddb918176037f3260aab05b4c912a244e13c1b17ec479
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/LICENSE
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:99ee3cccf110da6973e17b5b43c6519ee86c5fa135af42cf2723bc69f1b82d2d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2ba31c18506a99bba1a3aea7098bcb9c35eb848e89b32669fbd3dedf67e7e290
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-database/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:07eb26e8c000032a94e4c6df29e254709bde888a900b04c4fd8afc9f9e11b759
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-database/references/performance.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:092726ea42fa502cb18913c043642e5a1a23dbe618d7f35e73b52091f9e1b99f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-database/references/scanning.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f89c7f6f17a4a21f90e22dd4ff1f9c3bea3d6c6a42de0b4d11869cae206ca678
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-database/references/testing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:ca15a2ab0a58fd31a4d7cc12a55e9159a636ceb526ad15cad128c00c4e1ae4a1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-database/references/transactions.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f5a2ccec4d0f8a6f94529e178dfc711f96f7768ce32695060f9cb8084d733819
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-graphql/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:dff0d71707ca66abf73f2a939a9e1f3995c39c77258e23e0d65421d643542f4d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-graphql/references/gqlgen.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:c40ec34fe285ab84d3e9b9f1800d0263ae3effda7d13760b03caa1d6b6827453
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-graphql/references/graphql-go.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:0eebb3bf1eaaebd76f8d045a643787e7bc981a56d8eb1986bbf982024ce09a73
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-graphql/references/testing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:b0c0d22f3ec4c7beca4d9d0af9e4f542bba50cb3535aa271b39985f3ce3007b9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-grpc/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4975577cb7e8517183d9fc9783601216e0bd66b9de4908e257557d339f19340f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-grpc/references/protoc-reference.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:c7178c239dbf04b099069acdcc178e6eaa8619a6bdefd0a93512f073da9c9709
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-grpc/references/testing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:733002ea62741657d426a0956e7c50fd01b7f7f54186309273b4258bdebd0457
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:56c7832827b3c3a9de053024fc7f00fbb6c562f44119ba28eeb3b99b469aa3de
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/architecture.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2f7f5615683e28a1e54e4953d2f1725b63853b2e5b97ed76281409c4b2d50a81
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/checklist.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4c73996ad4c4e70756f1319c261e01d10977d26c0050ebbee6e19ca513ed1fdb
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/cookies.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:69077417c0945a8bfc6f079ea03ff8390abc5e52324a1047c896df3982f7b03d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/cryptography.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4fc95098c129a79be6569169abe736ebd4e01ec74040713ff713f824f6da69e4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/filesystem.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:78bfedb0b0ba94aa4db1bd1c9b1fbbef4250edef323d8c0c3c82a6f95908c84b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/injection.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:6bd9bddea0d2e6ab3da60f350e50d2a1790236fc996e4b91f97e58aea60b3bb0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/logging.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:109c5dbc89e8b4ac1ada5ffc9e49727b36a178a8d748ad71ea8a9f7e43471889
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/memory-safety.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e17b801ef4af4afa527a422aedb46a9302c61ea2c4101737b50f0f7938aecdca
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/network.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:fa975ccc68cc55c4c22e4925b49de834040ab6f6020f345dc52734ca293ef19c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/secrets.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:5496cc9ce3d9e7694d30eef275c46bd5aead91ee0b5922a2640aaf5933bba2d0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/third-party.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e10e3357fdf6e27b78692ebf8620158d89378ac16081b81dff1a77beb2b07b99
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-security/references/threat-modeling.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e88514d6736b5899320f590c3cc918b9d6c82dd52c9c56a1a88e93618d19003d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-swagger/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:b64dbfe153f360cb119eb581d13660a540b58cf297647653a2e7b6f7afec0566
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/golang-swagger/references/swag-cli.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3f54711e095f1f93a6a74faca752295d30dc63b68024cc825cfb5b0348af25a2
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apis-data-security/index.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f94aa3a1cae8f5f2beb53e77b4c450be397f726b71ce764b325828558de52e58
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/apm.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:eae4e5d49fc46bc8bf50bb4523a8e5769bbb14188feec34c3dbd26bc6b0b7063
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/args.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:aee3f7ace735f8f6b4ffd8d14ced10c70415d4aa84b5b5b916aac98140d42ae7
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/cli_test.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3a7f5fcd6c2d594a622560a85603736d2f148cdfa97ebf0dfe3e1e74bac2ddca
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/completion.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9a1d069b4563767f104bb4a21cf43999da2e86d3fd056d4db9c3b1c7980a396c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/config.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e39b45583c5961092c681fa94b8df82ab9d17052cacff467d6a8a31fa8747851
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/exit_codes.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:06a0de5db137b30d42b5e8d6384613235030dc01d8132fc37dbfd6542bf76b7a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/flags.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9c2f0a269677f077c3736a3dfd682057af40671b81910f698e75468c0ebc792d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/main.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2c1bb2d71bf06b4eb8f35efa6031addbd0bc2df3802dfa4fcfc69f9cdc2d54f0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/output.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:791a3ecc09c4bf78b6c0305ad53c25d4e8021945092b073bee13abf72ce226a7
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/root.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:36e743826bfa30f1ca0fc29312ca60130f72685fbfbeda05686e6621f1803e75
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/serve.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:7a17c4b76304f5f40d7f1d76ec8e227bb51ace44cf3afaf4b1e2d8342e9412b0
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/signal.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:46f839ccc8eb7547ae7971bbe792c5b7f6f5a42c935db998ba6c55e8d5deadfc
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/assets/examples/version.go
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8c8c09e9f16df57dcafd46968e48174d2eb344a20ecfbfadd090d5bbb73aefd8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-cli/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4f4a7f4e3fe59d5ff93a7273924307d8d41dd3f0f02318c37eb73326a1a17ffb
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:c17c0795ca09943f1844301d716372522f030d7b9887e4814d2ac3d535ccdd25
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/commands-and-args.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:30ff6d61b9ba030799a6dc089a2f1404675e10115f6eb2626c5599875f30025b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/completions.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3f6122cd6ee9c1527ceac0ce42f427e9af0f4de39b840923dd5cd16cb064ae07
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/flags.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:534591a78c261aaff97687b232faaec969508b0f62eefdea50d25d649183d435
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/generators.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:069cc180ffc620cbf3e61810c2a222cc964a09d39f5db421a4991e2085f2c7f5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-cobra/references/testing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:d7107f8efbf76f244717f155e2e182fe0c076c61d48ffff6fddde9a15834ce5e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:74feea2b7e570b63abb20236390709d25b35a6f7db6fa2b19a8a11359c988209
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/binding-and-env.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:be2220b47b266f02e660737d6e6d98da8fe4aa230f2fc4562143ec16d6d8ecd1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/sources-and-formats.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:049ad6645c2fecf5a73162d7b83f7b4cfafe30e7ad336ee0615725df26481472
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/testing-and-isolation.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:293a25b5fdc576e0ddcae8089644aa373268fb2c649ae46849bcff36ff3f4b80
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/unmarshal.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f31f2a4b35217b10f772260b415367ef77b2cad1a72bb5d56711d24773aa485d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/golang-spf13-viper/references/watch-and-reload.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:d5f0ca6f4bc45fdfbb57ace3f11832da9e0f64ce182cc1020bc305c889090477
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/cli-config/index.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3f195265c5d717028843dff47298395b1846f1d4a1effdc79dfd577130cb405d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-concurrency/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:59da1264fa55fd6930f0e8e59454c951a3753b53c8797a9779e5530f57cfde89
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-concurrency/references/channels-and-select.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:550b430aaed72c0585bf823117301c22ec8ead0d0213c53dd7d1731408b9ae9a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-concurrency/references/pipelines.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3686432e413636cbb77a91b21a45857d1a570753c8626abf82ac044dff18a1db
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-concurrency/references/sync-primitives.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8a197a816865a1e97eac9ad0f937462e688c844b9335612488d1b56ef4267c2f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-context/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:63c9d2adc5f9c5153720e4628791becfc6425a3fc7cd2ff750bd94fec3875968
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-context/references/cancellation.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:d0069427b3d4fc6ec4a90c4af6d49b293227852829a415220c61cae43330a43e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-context/references/http-services.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2666634a2c5db4fa4559c8bd9b5dd260a6d6884e7f41eda397a4c0d2578f0175
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-context/references/values-tracing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:7ef49277791408380d3b8ad285a81fe7814f5d727c3950abae2958e6dd9058af
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-data-structures/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:65839e8064ffcf1e266ce97065121c6347bbf6114343fe376e47a5e7a696edaf
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-data-structures/references/containers.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2e186f6f21aed6a09f63981f24998732df3a9d1364199a05a9d345e7f84a6dc1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-data-structures/references/generics.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:cffd174ede7ac73c1bece7f7a581ec6b818deb03e6bf37a3cd26fdc12fb1500a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-data-structures/references/map-internals.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:6567451061aaba0fa871ae40a4b10a3e9788113b9b7aed6a4f2deeb63f87b0d7
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-data-structures/references/pointers.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:0f08f6db059cac32be0e3c57010cef7c446548347f82713463d5e01eb685cefa
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-data-structures/references/slice-internals.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f01914bc8e5e61a071efcc0000dfe4de3b247c12700361f4c3fdb1e871898846
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-dependency-injection/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:6794fc6ca8bd41dddd7d0cd4fd43e3fc189141b7ffc07b4684e1a935ae0818ec
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-dependency-injection/references/google-wire.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:009c413c3de5b463b47d2035a4384abe24eccf9c66db934ec7572fbdb2de8068
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-dependency-injection/references/manual-di.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:c8a7fc68f2ef7709ab69bc4b58e5270ca9675f7d77d4d71234a9ab3a1bcbf623
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-dependency-injection/references/samber-do.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e5875bc38cf225ad9e7a060b9a0ebb936ff0c0e7b70b66d183b5e094b7e5d421
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-dependency-injection/references/uber-dig-fx.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:be18d8637bcec86a8d13ed1022ff52752e5bd05538f7511e3b3cb145cb66c4f1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-design-patterns/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8c4317d4b294a30311233a11472204f6af3c4a754f39e6389b16d43c4e5dac06
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/architecture.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:d0c45b72ad942072c5ca28d47e5ee093ba39ea612baea0e4080182d567cf7dac
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/clean-architecture.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e0d5c977a6afb25f00cc5be72b426dea74c61d350e61f2d8973bf222486f2533
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/data-handling.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:72d78bf015637c7da90c3e298c1df89b20149421006d3dfd03e5f910212c9ce5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/ddd.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:623802ba5be6b2bb45ec21481aca7a2c66dd1859a6ed196544f72eed52bf57ec
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/hexagonal-architecture.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:7e9225bfdc07bf4ec3546d6d15c5f524ce1364acd3c3ab2f25c0cb44f8399351
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-design-patterns/references/resource-management.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:d29dbd655aee4530386d00cf246c3dbbd6cbdce1511400889b256dc69f604df9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-error-handling/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:fb015aa9083265adb988587c2c3a3b166ea51f7fb7d23fd71fb11736f8b4439c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-error-handling/references/error-creation.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8a0ae8c77dfe247985113d26714f008b54d30a004ea22d90abd6111dcb7ae228
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-error-handling/references/error-handling.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:0742cd369877b0864e7cb70812382ef39aebfe3367b1f89a1fc65d15a3a84b99
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-error-handling/references/error-wrapping.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:546a8a969021a0573d350727a143117d7baac945d93523eebb0c391862b5b18b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-safety/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:111468e6640797c1f5ce2016ef84c5acdac64f48d1ef6f9dfd0572d8421a6121
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-safety/references/nil-safety.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e1e1cfda1d9307c5de15f05c4adf8c132c6a345b8e29443b0b6aaa6a5806bc9e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-safety/references/slice-map-safety.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:7b95de3ef35c4ddc1c124584bf9c8c77d0de2ee9d26e99c9cd6fd1a72514cec8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/golang-structs-interfaces/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:6884bfe8263e3c48bac33436abfabe17c426ec9d8fa1c708501f633c43ac3e18
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/core-language/index.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:5aa61cc71d0db668d5c8fb518cd8854e6d18f5ee1054fd12e9e618553e3cee5e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/docs/BLUEPRINT.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:0994b92ccecfc4095e9b21d263d10fb9b527e13097c30d8f97a748b75215c7cf
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/extensions/README.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8102bc91c69039dbfc71fbd8afa32cb3d4b896d7f2c9cdf5c15c0e7831cc0d0f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/extensions/go-skills.ts
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:0f6e57fb793ea36d6dc7149802affcf709f526b7d07c3e17b904fc40a0c67433
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/golang.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9e67a78572ae48b429fd54c0c1347648dd9c99f1a8b5e8132bd880d9e3214fbc
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/hooks/README.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9aef6abc5b9b6a903b0137ef2d7ee723836229dac419fff760809783ac19e59b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/hooks/examples/claude-settings.json
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:890380258f3d6c83280b1254334f73f44344b42ea0fef528a41619d7fc73b6f5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/hooks/examples/codex-hooks.json
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:ad676951a48204c115459694cc4e10d34708cf1dd7711afa13f694ceaf09bbea
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/hooks/go_skills_hook.py
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:045ac0f3dabdce96412439f623ddeb4611f72d78f5f70e79400ff9e8793de918
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/hooks/hooks.json
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3bdd9995732a810bb674e7864a395d521e628f9db524701a4c7361a9c9ad1a0a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/index.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:1839bdef58ca3c75eee01b6e06f0b12c20c8ad24be2d93587bc4d9c4f9814311
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/package.json
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f1fbd4596b9a3f9cfe5be2954710865900b45f3a1db3bf0702f7f5e52dbd57bb
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:727b62b9825bf0a3759b9faae7d6fa6e1f8984f10575f04f7075695fb4b6ef7f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/benchstat.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:0145a98c5a9be29078d3281e9ebcd670b6f402abbf4bf29facc995f2569342d9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/ci-regression.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3fec5ce7c0f3c4f17b3102702bae64534794343eef7bcb4577031b012e955a54
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/compiler-analysis.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2cb7bde63cb35971188b26346c8b4a0031b14d6b213c06f8caef38bf238938ad
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/investigation-session.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:1a5af7bbfac13b3b4f18bcf74c712bbad25e399671a0292218cc50f3062aba6a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/pprof.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:ee7bf555f7a7e881cbd9906dc90be8d4939eb8e898130fb9e0624677dd2c2460
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/prometheus-go-metrics.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:b6fc8e311ae06c2293368a7b0bfc2778c81f3f4c8434c238e857ac7b2ce8bf7d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/tools.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:298f64bff8307ce18cdd09e593496abb5b0a2fc9c13a0a6bbc7f6c50f0d34346
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-benchmark/references/trace.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:eba57b222354e1c27d81c6119aacae6254cecf7c58e70e12a698872c7d5996e4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-observability/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:df084e8a39c80bbdcedd1bfaca805fa3c57f7723b42b03aa70ba3c9de5c29555
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/alerting.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:607142b5b7339dc10a7f1f6b953ac2589321aa357d4ab9430faf034714b5af76
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/dashboards.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:fac3c553d5b824db3c9a1f569a514248d556cffeebe22a61609090808eaa79f1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/logging.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:63a4335222e1f5ca87da1a25cda529bdd1d6020ad3f072efdd597c7f7324e23c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/metrics.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:a9cd6043b9eff33a1d3cf09aa6390d23edeab142ce056307288be1a03d141461
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/profiling.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:504168306a32ecba5aafd8299ec521f6a909bda2dc1fb8778a5f37b652de9bb4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/rum.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8a34c933be0d13e62444c69d8c9e0305c9fb4b08ec52e2a30b65c679cd43186f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-observability/references/tracing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:fff9a299844a2afb575a0eda3dd84a3cba7561b0fa72c1255f2c322b25d8958b
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-performance/assets/prometheus-alerts.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:778e10629d29d25acceac196bbf58a88a6939ff6b5366752da9327a4aaa78637
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-performance/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:5bbfb55a5f07addbc734bb259509cd7fefd3ea4d4f9052b9f49263e12b30f9f8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/caching.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9cc32c005ff5972e6c3a68c81d17e506f610f2a50fadb3fc6d0f4bad037f6926
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/cpu.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:710992aa072e3ebc795ba5ebf4ff9dc909549de284bf69904e092c502f3d3c9e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/io-networking.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:94d72980dc1c2200960511b2ab7c9c7bc7113017ff1bfba6903d0c75f770e915
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/memory.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:29af5a19e02b620906685fc57523868a6c80e353ef630efb91d06839d6e79485
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/observability.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8a2649ca132da1101535484659f4a81a90c9bae28e8725a7ef1c451929263c9d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-performance/references/runtime.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f22dae6fb502b9e2204e51452b8eb73f0a020b02ce4b724c8fdb89007d3fc274
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:d76aa335d863a5ba73e194487c512e70b2228f21e4b607b25bea5881e45b8168
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/code-review-flags.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:577b683e055c3880fa7233e24f19cddbd4aa65731be72d50211d873e202bfc43
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/common-go-bugs.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:66cd0e2decedd7b8d6e207660989fecf753a8fdab364283c5f63d27bc84ff440
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/compilation.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:b6ecaf7c6f4e2f4635e3c90d02d2cd55fe150c9826f77061a70a03e39ea669ec
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/concurrency-debug.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:b10e2cfcfa8b1ebbc37bb72cf117bf525072ec2ba8b349f3b54dac1527a8839e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/diagnostic-tools.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:991305fd3b05bc9d4f183bab0ce4d819e9de847b1f31e8ce338cb3c1afd3ae27
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/methodology.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:a1c0e03dd1e60491b5c27d7939a6373a3d5c250cb9c3fd442543f7f9ffd2c609
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/performance-debug.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:c26e03f1985b156876f31bad0f7541da13d6968b622a24c26bb7565b30305e62
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/pprof.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:df9ea1c225ae6835fd821adad50f6010650e9357badbb3578d4ebaa3beb09659
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/production-debug.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9ad5279e47755de50a17d4a5420955a621e49e535c211863fb4746a08079f36f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/golang-troubleshooting/references/testing-debug.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:6e499a4f8a96eddb9314ec396e1cb8bf98457085845acb6ab327c49e39f9d34a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/performance-debugging/index.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9d661c5681300e4d1c251243dc545f94b57fb4a9b221f7033c7107ce90e867d6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/scripts/usage_report.py
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:987b016fa1d26043f709bec1d57609a43f2fbbfe6fab0756d9c31e813d4979a6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/scripts/validate_bundle.py
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:5f2c806d98f5d8401c057d975d33602243ebb9c6d574b4e204425f1c8f12ef58
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-code-style/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4ff3f147dc52c11bf620f52da0a0ac8ae5a5ed187fd67516aad9a380945bedfe
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-code-style/references/details.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:ee8989a5655fea3f21d68bda978250ab992c9e7be8a320a5b5f73ef347f43d03
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/assets/templates/CHANGELOG.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:1b71c5ec952e6ad9df54301023e9b8e32c84518d5a12205bdd4fc66548a3310c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/assets/templates/CONTRIBUTING.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9f48475bf8e7456260ad386470577f5fba9466df0cdc888bedfb55d6e1188dd5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/assets/templates/README.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4055e43b9c0fdacf84a8fddd503968cc0d49e7555a642979ae81292fb65a47f1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/assets/templates/llms.txt
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:05e60afffcaff165cb416506f6b45f80143ab5453ab33a55499ab56d279b97d9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:01b308231beb15f2a538c1ca732c39c3c0b34acc4ccc2f23de6a58691be10ad3
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/references/application.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:780d307b17c80df2fd6da12d75ff9172284819f9a599fe9cee6656ace21920c7
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/references/code-comments.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:0d26a55b625b3fc1c1698ead282c725729385ea66ad63d632bed947830ff8a79
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/references/library.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:404ed2ff41f544047f2e3b21e45b5a8895b283663492980bd3c6a5c26658aaf6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-documentation/references/project-docs.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e3c0ed6ff4eacc41fb4e0f11b3e9916e7759428e700b34546de66f2bad9811a1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-naming/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:138c77b28f3e42d5d9554cf2b9e168cdb63313dd4a08e804409195f04863cf2c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-naming/references/functions-methods.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:af0d08af3cda6df1c84e48660f21d1f5a42b5b776335493c0c04c8869c2c5931
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-naming/references/identifiers.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:7a79b7db17805ad0b90ecada0ee5c0b5ccd75b3e0ff8146559a8c7ddde2fe9bf
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-naming/references/packages-files.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e507bd5a1b2fd690638de969084c14a9cbd7ca1038e1e51a297120672b27f8c1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-naming/references/testing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:be7066959d1eb1da03b38ea93a2e7d6d69d3ed82b0bb5d0600a9e4065a819471
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-naming/references/types-errors.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:826a7f1b81c25e0deecac8910340c3a72255c11bb81896b8f87be307f263b700
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-project-layout/assets/.gitignore
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e4c2672f86a9d58a16813d8e81db033ed7d29c9b89493c4f6b9b137f686cb78a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-project-layout/assets/Makefile
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:27d41a1b5f8b7ff5451f5dfca7e934185df5754f834d86d8b5dec7ce08e0f9ea
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-project-layout/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:431c9fadbb3a1abd25ea8bc75407ff6eeb73100b9cc16cf433d5e86c4b6a0109
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-project-layout/references/config.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:72770b6ebabf397cdb8bdbd6eb1f2f42b18f9980d986ada8954cb4f0f1596210
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-project-layout/references/directory-layouts.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3a55eea08c09eac90e1a354b207dc804cb192a2604ec4bfc32a309567e22b61a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-project-layout/references/testing-layout.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f56dc749876380f31a0d639131bdd52755afa462835e9cabdd9b99855a32c8a4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-project-layout/references/workspaces.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:6101bf66e90601043070c1770c31b3141f777a96bef6fb9b1a73f2beb80b6e64
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-refactoring/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:235921a40d4384b37bddbb31b73aa4163bc998ab7ea1748df2123779164ad770
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/catalog.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:755eaf950123318b9d23fe5f195b998fdfbf1eee3375baaebb82c64e1e48c0f4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/go-tooling.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9818b037f82cdc35353384ec04f625a5d1d3e45b128debea8f4f7b84deeab36e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/safety-net.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:c57ce2b610801775e4f18ce82275a11f96401b2c84e67bac80fc60f3da32d2e7
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/structural.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2f1b6fe4e33197739e43865adfd795b4dd721b2b886f5b35993d71cf7f4c1ce1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/golang-refactoring/references/workflow.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:ba503bb4b25fdb34f594584b37353cf02f3d627954a40f14475e33e3daf08894
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/style-structure/index.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:c35e313e70470f4e33e59062b721b724d590ecf7fddc4260c769f5e70ac0a25e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/claude-code-review.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:d25083a69e8c1b1e63082257a70f9298ef1c6caca3ea9bd8b7cbafcea7e7b94d
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/codecov.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:6fd9fcc281e3c5e78636e8722c5ce6dfa235bc86319a645629f79d0557235365
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/codeql-config.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e656a4bfd48df5172a6bbc627ccc9cc9afee27317c37444c19cd24b0a37c0cf7
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/copilot-review-instructions.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:7e93c8518a2a6b11c19c8bc9939988a18c895a63c80044907b7a322b7afd9c3c
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/dependabot-auto-merge.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:bf51d1604c483aa4fe68be861570203b77cacc06b08ec6f1b448b1641ee87d76
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/dependabot.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e0e1bc6589c17fa8bac435fb7c8087dabf36da82fd4ce6c7fbd0017353237c3e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/docker.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:96e9b83fdde1f01ed0ac63d602395fd57aa2918b340f66d741d3d5785ef60db1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/goreleaser-cli.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:71443d4d6baca1aa79601ef18faa48a6557caf889036556633d4518a1e141e50
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/goreleaser-lib.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:55962e46bab389746bebc001b08ba242766fa0a79c36aa925561aa8899a76cd8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/goreleaser-monorepo.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:3726554731cd2baa084aea59b177637cc8c981f8fcc75040e53b87fc86978162
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/integration.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:66d55a41c058e816d851d4dc2099b8e3d299d95b85897abb912f0652c86b01b8
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/lint.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:f97f43de7ea822d7906d1d360f321826933ec288cb6369d95be19fcad14a0dfc
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/release.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:a99ceea9da5f6de14fb97f89c3edddbd6e5167015528554d129261db4f61c05e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/renovate.json
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:56eebfd3354023f302c10758023b1604f50da79ad035124dfd416ac5ed32ebcd
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/security.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:fe3de422399a07791960e058974c76d2ce27d5e0a347ae0a24be5cf1eebec987
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/assets/test.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4270bed0d6cf7d307e017addf74358c607497fc025f9722115b50f9d05f1e640
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:834cd54bb1c8817f3720d5b2a004c9ce88a937454511242b28ea88a1f300c6e9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-continuous-integration/references/repo-security.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:925b28aa8119f497c0a08cb7547d7d9bdcf4cc0831a0fb43ee08a628ae28b8bc
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:01dc18274336d792dbf0483bc8d09a9cb26d376476862bdd6813ece53d3cf03a
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/auditing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2d19a29bb976cf1227f29a87a79d3529eff200f32a91b282eeb6e165bdded6e3
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/automated-updates.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:a055f656d472fe90cabad4be54ca2c4fff474cc705de2ada0f42d8199e37e6c5
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/conflicts.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:a3f9bc0f606b9395f3f4675bf6085b85a9a53efd3fc5fbd108e4954412654121
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/versioning.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2c24099d6a648a93c8801521d698727bafd566fc4fea31b349f8398ee0f96860
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/visualization.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:b23c9cff41abf43887224ab391b2f4e43a5f2e0f967246ebc480e0491190d3bd
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-dependency-management/references/workspaces.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4c41d03fd1147e1faf32862ad624a4fbadde75444b00fda1470319d21853d7b9
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-gopls/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:a079d8c7c436a2d84cace717f7621c9fc24fc9d5d06251c3c934834ffeccbcb6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/cli.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9f4d5c832a83d61ae04403fcd521b548db29481c37b3fb4aadf23f6bc924de07
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/features.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:ce9889231527c28a4daf036b5ce3289392b336c0e55f39ab184d4c18faeec359
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/matrix.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:cfa641a7389136377f7841ca471f887e85348597de87b05ecb96e4a4ffdda87f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/mcp.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:b681d1845d3dcc310e5cc21f76287f25cb38c5fac81dbb09c4cf96cbfb842ee1
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-gopls/references/settings.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:10265334147715e633035f034f93302303bd02ff883285379e616528f92e697f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-lint/assets/.golangci.yml
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:ad4284596f57d66bcdbc92687011a4dce1699cc684283eb172cd3dd91047646e
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-lint/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8d1be1c1b5bfde1bedd1aa0c0fb80dfad1e7c004c060269f61b2e407b174fe82
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-lint/references/linter-reference.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4cb71293e151f68179b88d7707de71fe1a1a489e3ad107d861b46118e62ec869
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-lint/references/nolint-directives.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:be12adeb536e134398243b8cee0433eb27fefabae3f13092b826198c5e461067
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-pkg-go-dev/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e80fa971da4aa49703a3fe247a038dabfe8e210af9b2cb66fd6f055124269165
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-pkg-go-dev/references/sample-output.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:bd8f7b56232a93723b5aee4096943ff7aecd9db5be1e4e1bbed0c6988a29bd71
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-testing/guide.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:4563684796e3220abba9d98dc8b88c2848d699755492602b80d45b53a85bb518
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-testing/references/helpers.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:8c71d253a246e66b8249022c96d7e8892f5bfc2156b02a36673c321db2c843f4
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-testing/references/http-testing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:39381274d7887651b86bde513085835f52860aa0832eb6f945f79c008f240e0f
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-testing/references/integration-testing.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e5e7698f43d5d87ef58ae542fab4aad6958fcc23bd2d856d04984d8c862b4313
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/golang-testing/references/mocking.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:2bf17a2c7613d0dcb30765ccca415a6457466a6535477531e9c1086bf29d8445
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/testing-quality/index.md
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:139f1f0295404e9ff9ac8800e86e39de6b54d19682a558d24e2249b4cd23a6b6
-- kind: project-relative
-  target: codex
-  value: .agents/skills/go-skills/tests/go-skills.extension.test.ts
-  runtime: null
-  scope: project
-  owners:
-  - avogadrosg1/go-skills
-  active_owner: avogadrosg1/go-skills
-  content_hash: sha256:e1d7d26d84f97ec97c4f14ae97cfa11f2bb8d4d81b90ad55bd9651ca17206f80
-- kind: project-relative
-  target: codex
   value: .codex/agents/peters-bdd-orchestrator.toml
   runtime: null
   scope: project
@@ -3938,7 +3930,7 @@ deployments:
   owners:
   - avogadrosg1/go-skills
   active_owner: avogadrosg1/go-skills
-  content_hash: sha256:9aef6abc5b9b6a903b0137ef2d7ee723836229dac419fff760809783ac19e59b
+  content_hash: sha256:ca3d3ae30146d388ba23bb55ff6a5d0b85433879abff3da92cc789cf310d7424
 - kind: project-relative
   target: codex
   value: .codex/hooks/go-skills/examples/claude-settings.json

@@ -10,8 +10,7 @@ dependencies:
     - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/plannotator-compound
     - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/plannotator-setup-goal
     - /Users/poconnor/peter_code/ai_support/skills/ai-workflow/plannotator-visual-explainer
-    - git: https://github.com/avogadrosg1/go-skills.git
-      ref: 26b727abaa774afc74834eb165d00121b154166e
     - /Users/poconnor/peter_code/ai_support/plugins/marketplaces/mattpocock
     - /Users/poconnor/peter_code/ai_support/plugins/peters-bdd-orchestrator
+    - AvogadroSG1/go-skills
   mcp: []
