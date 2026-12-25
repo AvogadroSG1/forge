@@ -369,10 +369,13 @@ func registerProjectsInSolution(
 		return err
 	}
 
-	args := make([]string, 0, 3+len(generatedProjRels))
-	args = append(args, "sln", tmpRel, "add")
+	// Disable implicit ProjectReference crawling (--include-references defaults
+	// to true in .NET 10+ SDKs): we already pass every generated .csproj, and
+	// .NET SDK 10.0.2xx+/11.x rejects re-adding a sibling project referenced by
+	// another project under the same root solution folder.
+	args := make([]string, 0, 4+len(generatedProjRels))
+	args = append(args, "sln", tmpRel, "add", "--include-references=false")
 	args = append(args, generatedProjRels...)
-
 	res, err := r.Run(ctx, worktreeRoot, "dotnet", args...)
 	if err != nil {
 		return formatCmdError("register generated projects in solution", res, err)
