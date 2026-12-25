@@ -94,14 +94,18 @@ func (i Initializer) Run(ctx context.Context, targetDir string, vars project.Var
 				if err != nil {
 					return failWithRecovery(targetDir, "instill init", err)
 				}
-				var pickedPlugins []string
-				if len(initializedSkills) > 0 || (len(seed.Skills) == 0 && len(seed.Plugins) > 0) {
+				var pickedPlugins, registeredAPM []string
+				if len(initializedSkills) > 0 || len(seed.Skills) == 0 {
 					pickedPlugins, err = runInstillPickPlugins(ctx, i.Runner, targetDir, seed.Plugins)
 					if err != nil {
 						return failWithRecovery(targetDir, "instill pick plugin", err)
 					}
+					registeredAPM, err = runAPMInstall(ctx, i.Runner, targetDir, seed.APM)
+					if err != nil {
+						return failWithRecovery(targetDir, "apm install", err)
+					}
 				}
-				if len(initializedSkills) > 0 || len(pickedPlugins) > 0 {
+				if len(initializedSkills) > 0 || len(pickedPlugins) > 0 || len(registeredAPM) > 0 {
 					if err := i.Runner.Run(ctx, targetDir, "instill sync", "instill", "sync"); err != nil {
 						return failWithRecovery(targetDir, "instill sync", err)
 					}
@@ -155,6 +159,7 @@ func (i Initializer) Run(ctx context.Context, targetDir string, vars project.Var
 type skillManifest struct {
 	Skills  []string `json:"skills"`
 	Plugins []string `json:"plugins,omitempty"`
+	APM     []string `json:"apm,omitempty"`
 }
 
 func readSeedManifest(assets fs.FS, language string) (skillManifest, error) {
@@ -177,7 +182,7 @@ func readSeedManifest(assets fs.FS, language string) (skillManifest, error) {
 	if err := json.Unmarshal(rendered.Bytes(), &manifest); err != nil {
 		return skillManifest{}, fmt.Errorf("parse skill seed: %w", err)
 	}
-	if len(manifest.Skills) == 0 && len(manifest.Plugins) == 0 {
+	if len(manifest.Skills) == 0 && len(manifest.Plugins) == 0 && len(manifest.APM) == 0 {
 		return skillManifest{}, fmt.Errorf("skill seed is empty")
 	}
 
@@ -242,6 +247,34 @@ func runInstillPickPlugins(ctx context.Context, runner delegate.Runner, targetDi
 	}
 
 	return picked, nil
+}
+
+// runAPMInstall registers OKF knowledge bundles as APM dependencies. APM writes
+// each one into apm.yml; `instill sync` then installs and compiles them. Like
+// runInstillPickPlugins, a failing combined call falls back to per-dependency
+// installs and keeps the ones that resolve.
+func runAPMInstall(ctx context.Context, runner delegate.Runner, targetDir string, deps []string) ([]string, error) {
+	if len(deps) == 0 {
+		return nil, nil
+	}
+
+	args := append([]string{"install"}, deps...)
+	if err := runner.Run(ctx, targetDir, "apm install", "apm", args...); err == nil {
+		return deps, nil
+	} else if len(deps) == 1 {
+		return nil, err
+	}
+
+	registered := make([]string, 0, len(deps))
+	for _, dep := range deps {
+		stepName := fmt.Sprintf("apm install (%s)", dep)
+		if depErr := runner.Run(ctx, targetDir, stepName, "apm", "install", dep); depErr != nil {
+			continue
+		}
+		registered = append(registered, dep)
+	}
+
+	return registered, nil
 }
 
 func cleanupEmptyToolDirs(targetDir string) error {

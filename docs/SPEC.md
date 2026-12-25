@@ -342,6 +342,10 @@ default skill selection lives in the embedded `templates/seed/skills.json.tmpl`,
 in memory during init to build the `--skills` list — never scaffolded into the repo. One
 manifest feeds every agent harness APM compiles for; no per-agent manifest, no drift.
 
+Language knowledge bundles are OKF repositories (`AvogadroSG1/go-skills`, `python-skills`,
+`dotnet-skills`) selected by the seed's `apm` list and registered with `apm install` before
+`instill sync` (ADR-0029).
+
 ```gherkin
 Scenario: Gitignore merge is deterministic and sectioned
   Given the base .gitignore and the vendored Python github/gitignore

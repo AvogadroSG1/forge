@@ -1,7 +1,6 @@
 {
   "skills": [
     "DevOps/github/git-pushing",
-    "ai-workflow/herdr",
     "ai-workflow/plannotator-compound",
     "ai-workflow/plannotator-setup-goal",
     "ai-workflow/plannotator-visual-explainer",
@@ -16,18 +15,20 @@
   ],
   "plugins": [
     "mattpocock/mattpocock-skills",
-    "obsidian-skills/obsidian",
-{{- if eq .Language "go" }}
-    "go-skills",
-{{- else if eq .Language "python" }}
-    "python-skills",
-{{- else if eq .Language "csharp" }}
-    "dotnet-skills",
-{{- else if eq .Language "typescript" }}
+{{- if eq .Language "typescript" }}
     "addy-web-quality-skills/web-quality-skills",
     "claude-code-workflows/javascript-typescript",
     "claude-code-workflows/ui-design",
 {{- end }}
-    "peters-bdd-orchestrator"
+    "obsidian-skills/obsidian"
+  ],
+  "apm": [
+{{- if eq .Language "go" }}
+    "AvogadroSG1/go-skills"
+{{- else if eq .Language "python" }}
+    "AvogadroSG1/python-skills"
+{{- else if eq .Language "csharp" }}
+    "AvogadroSG1/dotnet-skills"
+{{- end }}
   ]
 }
