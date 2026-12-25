@@ -15,7 +15,7 @@ import (
 	"forge/internal/hookcfg"
 )
 
-const Version = 13
+const Version = 14
 
 const versionFile = ".forge-infra-version"
 

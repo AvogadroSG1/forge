@@ -1,5 +1,5 @@
-version: 13
-templates/common/claude/hooks/guard 3614f44436208d00c139951cbb4ecf70fedbd1abe5dc159111a498912ac46dec
+version: 14
+templates/common/claude/hooks/guard 49c9281bd09562ede28380cf6d2d0c388cf3e1db3ab27be88675132d3d1fae55
 templates/common/forge/hooks/secret-scan.sh 20e9b65ab6bd85e920d5fa0252a7157b66ff973b190db682b8454c32bd77f683
 templates/common/claude/settings.json 89add3015d704fe1b30a18bc39f7396c3c41416beb9a70f3b64d1c018345f753
 templates/common/codex/hooks.json 0867295ac7640c666fbcb7ffb6f687102dda6ec99d10d0c7cdd09ead588071c5
