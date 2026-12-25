@@ -61,7 +61,7 @@ The process listens on `PORT` (default `8080`), writes JSON logs to stdout, and 
 Every image is written as `tag@sha256:digest`. The tag documents the version; the digest is what Docker pulls. To move to a new version, change the tag and replace the digest with the one this prints:
 
 ```sh
-docker buildx imagetools inspect golang:1.27.4-alpine3.24 --format '{{.Manifest.Digest}}'
+docker buildx imagetools inspect golang:1.27.5-alpine3.24 --format '{{.Manifest.Digest}}'
 ```
 
 - Use the digest of the multi-platform index, as printed above, so one pin serves amd64 and arm64.

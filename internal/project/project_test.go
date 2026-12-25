@@ -227,3 +227,99 @@ func TestResolveVariablesWithGitHubOrg(t *testing.T) {
 		t.Fatalf("GoModule = %q, want %q", vars.GoModule, "github.com/StackEng/sample-app")
 	}
 }
+
+func TestResolveCSharpServiceVariables(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name      string
+		inputName string
+		stack     string
+		author    string
+		wantNS    string
+		wantSlug  string
+		wantErr   bool
+	}{
+		{
+			name:      "PascalCase name preserves word boundaries",
+			inputName: "OrdersApi",
+			stack:     "csharp-webapi",
+			author:    "CI Bot",
+			wantNS:    "OrdersApi",
+			wantSlug:  "orders-api",
+		},
+		{
+			name:      "spaced name derives PascalCase namespace and kebab slug",
+			inputName: "Billing Worker",
+			stack:     "csharp-cli",
+			author:    "Ada Lovelace",
+			wantNS:    "BillingWorker",
+			wantSlug:  "billing-worker",
+		},
+		{
+			name:      "kebab name derives PascalCase namespace",
+			inputName: "portal-web",
+			stack:     "csharp-blazor",
+			author:    "Ada Lovelace",
+			wantNS:    "PortalWeb",
+			wantSlug:  "portal-web",
+		},
+		{
+			name:      "leading digit fails C# identifier validation",
+			inputName: "123service",
+			stack:     "csharp-cli",
+			author:    "Ada Lovelace",
+			wantErr:   true,
+		},
+		{
+			name:      "empty name fails",
+			inputName: "   ",
+			stack:     "csharp-cli",
+			author:    "Ada Lovelace",
+			wantErr:   true,
+		},
+		{
+			name:      "punctuation only fails",
+			inputName: "---",
+			stack:     "csharp-cli",
+			author:    "Ada Lovelace",
+			wantErr:   true,
+		},
+		{
+			name:      "missing author fails",
+			inputName: "OrdersApi",
+			stack:     "csharp-webapi",
+			author:    "  ",
+			wantErr:   true,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			vars, err := ResolveCSharpServiceVariables(tt.inputName, tt.stack, tt.author)
+			if (err != nil) != tt.wantErr {
+				t.Fatalf("ResolveCSharpServiceVariables() error = %v, wantErr %v", err, tt.wantErr)
+			}
+			if tt.wantErr {
+				return
+			}
+			if vars.Language != "csharp" {
+				t.Fatalf("Language = %q, want csharp", vars.Language)
+			}
+			if vars.Stack != tt.stack {
+				t.Fatalf("Stack = %q, want %q", vars.Stack, tt.stack)
+			}
+			if vars.CSharpNamespace != tt.wantNS {
+				t.Fatalf("CSharpNamespace = %q, want %q", vars.CSharpNamespace, tt.wantNS)
+			}
+			if vars.RepoSlug != tt.wantSlug {
+				t.Fatalf("RepoSlug = %q, want %q", vars.RepoSlug, tt.wantSlug)
+			}
+			if vars.AuthorEmail != "" || vars.ModulePath != "" || vars.BdPrefix != "" {
+				t.Fatalf("unexpected repo-only fields populated: %+v", vars)
+			}
+		})
+	}
+}

@@ -76,6 +76,8 @@ var nonAlphaNumeric = regexp.MustCompile(`[^a-z0-9]+`)
 
 var validPythonIdentifier = regexp.MustCompile(`^[a-z_][a-z0-9_]*$`)
 
+var validCSharpIdentifier = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
+
 func ValidatePythonPackage(name string) error {
 	if name == "" {
 		return fmt.Errorf("python package name is empty")
@@ -155,6 +157,59 @@ func ResolveVariables(input Input) (Variables, error) {
 		RepoSlug:        slugKebab(slugWords),
 		IncludePersonal: false,
 	}, nil
+}
+
+// ResolveCSharpServiceVariables derives the template variables needed to add a
+// C# service fragment into an existing monorepo without requiring repository
+// metadata such as author email or remote configuration.
+func ResolveCSharpServiceVariables(name, stack, authorName string) (Variables, error) {
+	projectName := strings.TrimSpace(name)
+	if projectName == "" {
+		return Variables{}, fmt.Errorf("project name is required")
+	}
+	trimmedAuthor := strings.TrimSpace(authorName)
+	if trimmedAuthor == "" {
+		return Variables{}, fmt.Errorf("author name is required")
+	}
+
+	words := slugWords(splitCamelCase(projectName))
+	if len(words) == 0 {
+		return Variables{}, fmt.Errorf("project name %q does not contain usable characters", projectName)
+	}
+
+	namespace := pascalCase(words)
+	if !validCSharpIdentifier.MatchString(namespace) {
+		return Variables{}, fmt.Errorf("derived C# namespace %q from project name %q is not a valid identifier (must match [A-Za-z_][A-Za-z0-9_]*)", namespace, projectName)
+	}
+
+	return Variables{
+		ProjectName:     projectName,
+		Language:        "csharp",
+		Stack:           strings.TrimSpace(stack),
+		AuthorName:      trimmedAuthor,
+		CSharpNamespace: namespace,
+		RepoSlug:        slugKebab(words),
+	}, nil
+}
+
+func splitCamelCase(value string) string {
+	runes := []rune(value)
+	if len(runes) < 2 {
+		return value
+	}
+	var b strings.Builder
+	b.Grow(len(value) + 4)
+	for i, r := range runes {
+		if i > 0 && unicode.IsUpper(r) {
+			prev := runes[i-1]
+			nextIsLower := i+1 < len(runes) && unicode.IsLower(runes[i+1])
+			if unicode.IsLower(prev) || unicode.IsDigit(prev) || (unicode.IsUpper(prev) && nextIsLower) {
+				b.WriteRune(' ')
+			}
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
 }
 
 // normalizeAgent maps the explicit "none" answer to the empty value templates
