@@ -134,7 +134,22 @@ func TestRunWithFakeDotnetRunnerExercisesRollbackAndConcurrentEditsWithoutSDK(t 
 					if err != nil {
 						return cmdResult{}, err, true
 					}
-					updated := strings.Replace(string(orig), "</Solution>", "  <Project Path=\""+args[3]+"\" />\n</Solution>", 1)
+					hasNoIncludeRefs := false
+					var added strings.Builder
+					for _, a := range args[3:] {
+						if a == "--include-references=false" {
+							hasNoIncludeRefs = true
+							continue
+						}
+						if strings.HasPrefix(a, "-") {
+							continue
+						}
+						added.WriteString("  <Project Path=\"" + a + "\" />\n")
+					}
+					if !hasNoIncludeRefs {
+						return cmdResult{Stderr: "missing --include-references=false"}, errors.New("exit status 1"), true
+					}
+					updated := strings.Replace(string(orig), "</Solution>", added.String()+"</Solution>", 1)
 					if err := os.WriteFile(tmpSln, []byte(updated), 0o644); err != nil {
 						return cmdResult{}, err, true
 					}
@@ -223,4 +238,62 @@ func TestRunWithFakeDotnetRunnerExercisesRollbackAndConcurrentEditsWithoutSDK(t 
 			t.Fatal("unchanged generated csproj should have been removed")
 		}
 	})
+}
+
+func TestRegisterProjectsInSolutionWithProjectReference(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	if _, err := checkHostDotnetSDK(context.Background(), execCmdRunner{}, dir); err != nil {
+		t.Skipf("no .NET 10+ SDK available (%v); skipping real dotnet sln add test", err)
+	}
+
+	runCmd(t, dir, "dotnet", "new", "sln", "--name", "Product", "--format", "slnx")
+	mustWriteFile(t, filepath.Join(dir, "src", "ExistingApp", "ExistingApp.csproj"), `<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+`)
+	runCmd(t, dir, "dotnet", "sln", "Product.slnx", "add", "src/ExistingApp/ExistingApp.csproj")
+
+	mustWriteFile(t, filepath.Join(dir, "services", "billing-worker", "BillingWorker.csproj"), `<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+</Project>
+`)
+	mustWriteFile(t, filepath.Join(dir, "services", "billing-worker", "tests", "BillingWorker.Tests", "BillingWorker.Tests.csproj"), `<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../BillingWorker.csproj" />
+  </ItemGroup>
+</Project>
+`)
+
+	slnAbs := filepath.Join(dir, "Product.slnx")
+	tx := newTransaction(dir, filepath.Join(dir, "services", "billing-worker"))
+	if err := tx.snapshotSharedFile(slnAbs); err != nil {
+		t.Fatalf("snapshotSharedFile() error = %v", err)
+	}
+
+	projRels := []string{
+		"services/billing-worker/BillingWorker.csproj",
+		"services/billing-worker/tests/BillingWorker.Tests/BillingWorker.Tests.csproj",
+	}
+	if err := registerProjectsInSolution(context.Background(), execCmdRunner{}, dir, slnAbs, projRels, tx); err != nil {
+		t.Fatalf("registerProjectsInSolution() error = %v", err)
+	}
+
+	listed, err := listSolutionProjects(context.Background(), execCmdRunner{}, dir, "Product.slnx", slnAbs)
+	if err != nil {
+		t.Fatalf("listSolutionProjects() error = %v", err)
+	}
+	if len(listed) != 3 {
+		t.Fatalf("listed %d projects (%v), want 3", len(listed), listed)
+	}
 }
